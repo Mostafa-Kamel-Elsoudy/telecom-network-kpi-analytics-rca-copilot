@@ -1,0 +1,12 @@
+{
+  "name": "telecom-network-kpi-analytics-rca-copilot",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Browser-based telecom KPI anomaly analytics and deterministic alarm correlation workbench.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

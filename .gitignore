@@ -1,0 +1,20 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local environments and generated files
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+coverage/
+dist/

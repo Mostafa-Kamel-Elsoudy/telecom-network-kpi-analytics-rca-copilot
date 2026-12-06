@@ -1,0 +1,8 @@
+timestamp,node,layer,alarm_code,metric,value,baseline_mean,baseline_std
+03:58:00,MW-HOP-01,Microwave,FE_PA_OUTPUT_LOW,FE_PA_OUTPUT,-10,20,2
+03:58:00,MW-HOP-01,Microwave,MW_RSL_LOW,MW_RSL_NE,-72,-40,3
+03:58:00,MW-HOP-01,Microwave,NONE,MW_RSL_FE,-40,-40,3
+03:58:00,MW-HOP-01,Microwave,NONE,NE_LNPA_GAIN,31,32,2
+03:58:01,MW-HOP-01,Microwave,CRC_HIGH,CRC_ERRORS,1,0,0.2
+03:58:01,CORE-PE-01,IP,NONE,OSPF_NEIGHBOR,1,1,0.2
+03:58:02,ACC-01,Access,NONE,DC_BUS_VOLTAGE,-53.6,-53.5,0.8

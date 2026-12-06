@@ -1,0 +1,7 @@
+timestamp,node,layer,alarm_code,metric,value,baseline_mean,baseline_std
+03:58:00,MW-HOP-01,Microwave,MW_ALIGNMENT_ERROR,AZIMUTH_ERROR_DEG,3.5,0,0.5
+03:58:00,MW-HOP-01,Microwave,MW_RSL_LOW,MW_RSL,-70,-39,3
+03:58:00,MW-HOP-01,Microwave,NONE,MW_QAM_ORDER,64,1024,200
+03:58:00,MW-HOP-01,Microwave,NONE,ATPC_TX_POWER,28,18,3
+03:58:01,MW-HOP-01,Microwave,CRC_HIGH,CRC_ERRORS,1,0,0.2
+03:58:02,FO-SPAN-01,Optical,NONE,OPTICAL_RX_POWER,-12,-12,2

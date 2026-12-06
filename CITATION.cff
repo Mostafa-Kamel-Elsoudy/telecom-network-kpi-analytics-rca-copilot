@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Telecom Network KPI Analytics & Automated RCA Copilot"
+authors:
+  - family-names: Elsoudy
+    given-names: Mostafa Kamel
+version: "1.0.0"
+date-released: "2026-12-06"
+type: software

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070A11">
+<title>Telecom Network KPI Analytics &amp; Automated RCA Copilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070A11;--panel:#0E1422;--panel2:#111A2B;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.14);--text:#E7EDF7;--muted:#91A0B7;--dim:#64748B;--cyan:#38BDF8;--green:#10B981;--amber:#F59E0B;--rose:#F43F5E;--violet:#A78BFA;--mono:"JetBrains Mono",monospace;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html{min-width:320px;background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 48% -18%,rgba(56,189,248,.075),transparent 42%),var(--bg);color:var(--text);font:12px/1.45 var(--sans);font-variant-numeric:tabular-nums;min-height:100vh}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid rgba(56,189,248,.75);outline-offset:2px}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.dim{color:var(--dim)}.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#91A0B7;font-weight:650}.app-shell{max-width:1860px;margin:0 auto;min-height:100vh;padding:14px 20px;display:grid;grid-template-rows:58px auto minmax(330px,1fr);gap:12px;align-content:start}.topbar{display:flex;align-items:center;gap:12px;min-width:0;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:rgba(14,20,34,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}.brand{min-width:300px;display:flex;align-items:center;gap:10px}.brand-mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(56,189,248,.18),rgba(167,139,250,.12));border:1px solid rgba(56,189,248,.28);color:var(--cyan);font-weight:750;font-size:15px}.brand-title{font-size:14px;font-weight:700;letter-spacing:-.025em;white-space:nowrap}.brand-sub{font-size:11px;color:var(--muted);white-space:nowrap;margin-top:1px}.top-controls{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:1;min-width:0}.select-wrap{position:relative;min-width:205px}.select-wrap select{width:100%;height:34px;padding:0 30px 0 10px;background:#0A101B;border:1px solid var(--line2);border-radius:8px;font-size:11px;color:#DDE7F5;appearance:none}.select-wrap:after{content:"⌄";position:absolute;right:10px;top:7px;color:var(--muted);pointer-events:none;font-size:14px}.btn{height:34px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.035);color:#DCE5F2;font-size:11px;font-weight:600;white-space:nowrap;transition:background .18s,border-color .18s,transform .18s}.btn:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.22)}.btn:active{transform:translateY(1px)}.btn.primary{background:rgba(56,189,248,.13);border-color:rgba(56,189,248,.38);color:#BCEBFF}.btn.primary:hover{background:rgba(56,189,248,.2)}.btn.success{background:rgba(16,185,129,.11);border-color:rgba(16,185,129,.3);color:#9AE6CC}.btn.danger{background:rgba(244,63,94,.1);border-color:rgba(244,63,94,.28);color:#FDA4AF}.btn.small{height:29px;padding:0 9px}.btn:disabled{opacity:.42;cursor:not-allowed}.icon{width:14px;height:14px;display:inline-block;flex:none}.topology-card,.work-card{background:linear-gradient(180deg,rgba(16,23,37,.96),rgba(12,18,30,.96));border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 12px 34px rgba(0,0,0,.12);min-width:0;overflow:hidden}.topology-card{display:grid;grid-template-rows:44px auto 48px}.topology-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.055);min-width:0}.topology-heading{display:flex;align-items:center;gap:10px;white-space:nowrap}.topology-heading strong{font-size:12px;font-weight:650}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.1)}.kpi-strip{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0}.kpi-chip{display:flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid rgba(255,255,255,.07);border-radius:7px;background:rgba(255,255,255,.025);white-space:nowrap;min-width:0}.kpi-chip .k-label{font-size:11px;color:var(--muted)}.kpi-chip .k-value{font:600 11px var(--mono);color:#E5EDF8}.kpi-chip .k-value.good{color:var(--green)}.kpi-chip .k-value.warn{color:var(--amber)}.kpi-chip .k-value.bad{color:var(--rose)}.svg-wrap{width:100%;overflow:hidden;background:linear-gradient(180deg,rgba(8,13,22,.18),rgba(8,13,22,.08));position:relative}.network-svg{display:block;width:100%;height:auto;aspect-ratio:1720/350}.hardware-ribbon{display:flex;align-items:center;gap:10px;padding:0 14px;border-top:1px solid rgba(255,255,255,.06);background:rgba(7,11,19,.58);min-width:0}.ribbon-stage{font-size:11px;font-weight:700;color:var(--cyan);white-space:nowrap}.ribbon-copy{font-size:11px;color:#BCC9DB;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ribbon-vendor{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}.workbench{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;min-height:330px;min-width:0}.work-card{display:flex;flex-direction:column;min-height:330px}.card-head{height:43px;min-height:43px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.065)}.card-title{font-size:12px;font-weight:650;display:flex;align-items:center;gap:8px}.card-title .count{font:600 11px var(--mono);padding:2px 6px;border-radius:5px;background:rgba(56,189,248,.1);color:#8DDBFF}.head-actions{display:flex;align-items:center;gap:9px;min-width:0}.toggle-label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;white-space:nowrap;cursor:pointer}.toggle-label input{accent-color:var(--cyan);width:13px;height:13px;margin:0}.filter-select,.search-input{height:28px;border:1px solid var(--line);background:#0A101B;border-radius:7px;color:#C8D4E4;font-size:11px;padding:0 8px}.search-input{width:132px}.table-wrap{overflow:auto;flex:1;min-height:0}.alarm-table{width:100%;border-collapse:collapse;white-space:nowrap}.alarm-table th{position:sticky;top:0;z-index:1;background:#111A2A;color:#8494AC;font-size:11px;font-weight:650;text-align:left;letter-spacing:.045em;text-transform:uppercase;padding:8px 9px;border-bottom:1px solid rgba(255,255,255,.08)}.alarm-table td{padding:7px 9px;border-bottom:1px solid rgba(255,255,255,.045);font-size:11px;color:#C7D2E2}.alarm-table tr:hover td{background:rgba(255,255,255,.025)}.alarm-table tr.root-row td{background:rgba(244,63,94,.065)}.alarm-table tr.suppressed-row td{color:#8997AB}.alarm-table .mono{font-size:11px}.status-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 6px;border-radius:5px;font-size:11px;font-weight:650;border:1px solid transparent}.status-pill.root{color:#FDA4AF;background:rgba(244,63,94,.11);border-color:rgba(244,63,94,.2)}.status-pill.suppressed{color:#F5C36A;background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.16)}.status-pill.evidence{color:#9DDFFF;background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.16)}.status-pill.normal{color:#8ADDC1;background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.13)}.table-foot{height:31px;min-height:31px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-top:1px solid rgba(255,255,255,.055);color:var(--muted);font-size:11px}.tabbar{height:43px;min-height:43px;padding:0 12px;display:flex;align-items:center;gap:5px;border-bottom:1px solid rgba(255,255,255,.065)}.tab-btn{height:29px;padding:0 10px;border:1px solid transparent;background:transparent;border-radius:7px;color:#8F9DB2;font-size:11px;font-weight:600}.tab-btn.active{background:rgba(56,189,248,.09);border-color:rgba(56,189,248,.18);color:#BCEBFF}.tab-content{padding:11px 13px;min-height:0;flex:1;overflow:auto}.scope-toolbar{display:flex;align-items:center;gap:6px;margin-bottom:7px}.scope-mode{height:25px;padding:0 8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-radius:6px;color:#98A7BC;font-size:11px}.scope-mode.active{border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.1);color:#BCEBFF}.scope-svg{width:100%;height:auto;max-height:236px;display:block;background:rgba(5,9,16,.42);border:1px solid rgba(255,255,255,.055);border-radius:8px}.scope-caption{display:flex;justify-content:space-between;gap:8px;margin-top:6px;color:var(--muted);font-size:11px}.rca-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rca-summary{padding:10px 11px;border:1px solid rgba(255,255,255,.07);border-radius:9px;background:rgba(255,255,255,.022);min-width:0}.rca-summary h3{margin:0 0 5px;font-size:12px;font-weight:700}.rca-summary p{margin:0;color:#AAB8CB;font-size:11px;line-height:1.5}.proof-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.06);font-size:11px;color:var(--muted)}.proof-line strong{font:600 11px var(--mono);color:#E2EAF5}.runbook{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.runbook-item{display:flex;gap:7px;align-items:flex-start;padding:8px;border:1px solid rgba(255,255,255,.06);border-radius:7px;background:rgba(255,255,255,.018);font-size:11px;color:#AEBBD0;line-height:1.4}.runbook-item b{width:17px;height:17px;flex:none;border-radius:5px;background:rgba(56,189,248,.1);color:#8DDCFF;display:grid;place-items:center;font:600 11px var(--mono)}.loopback{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid rgba(245,158,11,.17);border-radius:8px;background:rgba(245,158,11,.045);flex-wrap:wrap}.loopback strong{font-size:11px;color:#E9D3A5;margin-right:auto}.loopback select{height:26px;background:#0A101B;border:1px solid var(--line2);border-radius:6px;padding:0 7px;font-size:11px}.loop-state{font-size:11px;color:var(--muted);min-width:0;flex:1}.loop-state.warning{color:#F5C36A}.empty-state{padding:28px 12px;text-align:center;color:var(--muted);font-size:11px}.modal-backdrop{position:fixed;inset:0;z-index:50;background:rgba(2,5,10,.78);backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:22px}.modal-backdrop.open{display:flex}.modal{width:min(900px,96vw);max-height:min(88vh,900px);overflow:hidden;display:flex;flex-direction:column;background:#0D1422;border:1px solid rgba(255,255,255,.13);border-radius:14px;box-shadow:0 24px 90px rgba(0,0,0,.55)}.modal.wide{width:min(1120px,97vw)}.modal-head{height:52px;min-height:52px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}.modal-head h2{font-size:14px;margin:0;font-weight:700}.modal-body{padding:15px 16px;overflow:auto}.modal-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 16px;border-top:1px solid var(--line)}.close-btn{width:29px;height:29px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:#AAB7C9;font-size:17px}.modal-note{color:var(--muted);font-size:11px;margin:0 0 10px;line-height:1.55}.raw-editor{width:100%;height:350px;resize:vertical;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:#080D16;color:#C8D7E9;font:11px/1.65 var(--mono);tab-size:2}.code-tabs{display:flex;gap:6px;margin-bottom:10px}.code-tab{height:29px;padding:0 11px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px}.code-tab.active{color:#BCEBFF;background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.25)}.code-view{display:none}.code-view.active{display:block}.code-view pre{margin:0;padding:14px;background:#070C14;border:1px solid rgba(255,255,255,.075);border-radius:9px;overflow:auto;color:#C6D5E8;font:11px/1.65 var(--mono);white-space:pre}.code-view .code-caption{margin:0 0 8px;color:var(--muted);font-size:11px}.report{background:#F8FAFC;color:#111827;padding:26px 30px;border-radius:8px;font:12px/1.5 Arial,sans-serif}.report h1{font-size:22px;margin:0 0 3px;color:#0F172A}.report h2{font-size:14px;margin:19px 0 7px;color:#0F172A;border-bottom:1px solid #CBD5E1;padding-bottom:5px}.report p{margin:5px 0}.report .report-meta{color:#475569;font-size:11px}.report .report-status{display:inline-block;padding:4px 8px;border-radius:4px;background:#E2E8F0;font-weight:700}.report table{width:100%;border-collapse:collapse;margin-top:8px}.report th,.report td{border:1px solid #CBD5E1;padding:6px 8px;text-align:left;font-size:11px}.report th{background:#F1F5F9}.report ul{margin:6px 0;padding-left:18px}.report li{margin:4px 0}.report-checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.report-footer{margin-top:18px;padding-top:8px;border-top:1px solid #CBD5E1;color:#64748B;font-size:11px}.toast{position:fixed;right:22px;bottom:20px;z-index:80;padding:10px 13px;border:1px solid rgba(56,189,248,.28);border-radius:8px;background:#101C2B;color:#D9F3FF;font-size:11px;box-shadow:0 12px 35px rgba(0,0,0,.3);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.hidden{display:none!important}
+/* Panoramic SVG styling */
+.network-svg text{font-family:Inter,Arial,sans-serif;fill:#C8D5E7;font-size:11px}.network-svg .stage-title{font-size:13px;font-weight:700;fill:#E4ECF7}.network-svg .stage-kicker{font-size:11px;letter-spacing:.08em;fill:#7F90A8}.network-svg .micro{font-size:11px;fill:#A5B4C8}.network-svg .mono-text{font-family:var(--mono);font-size:11px;fill:#DCE8F7}.network-svg .stage-bg{fill:rgba(16,25,40,.24);stroke:rgba(148,163,184,.12);stroke-width:1}.network-svg .stage{cursor:pointer;outline:none}.network-svg .stage:hover .stage-bg{stroke:rgba(56,189,248,.5);fill:rgba(56,189,248,.035)}.network-svg .stage.is-selected .stage-bg{stroke:rgba(56,189,248,.72);stroke-width:1.5;fill:rgba(56,189,248,.045)}.network-svg .stage.is-fault .stage-bg{stroke:rgba(244,63,94,.88);stroke-width:2;fill:rgba(244,63,94,.065);filter:url(#faultGlow)}.network-svg .stage.is-fault .stage-title{fill:#FDA4AF}.network-svg .signal-line{fill:none;stroke:#38BDF8;stroke-width:2;stroke-linecap:round;stroke-dasharray:8 8;animation:flow 1.1s linear infinite;filter:url(#softGlow)}.network-svg .signal-line.secondary{stroke:#A78BFA;stroke-width:1.5;animation-duration:1.7s}.network-svg .ring-working{fill:none;stroke:#10B981;stroke-width:3;filter:url(#softGlow)}.network-svg .ring-standby{fill:none;stroke:#38BDF8;stroke-width:2;stroke-dasharray:7 6;opacity:.75;animation:flow 1.5s linear infinite}.network-svg .fault-only{opacity:0;pointer-events:none;transition:opacity .2s}.network-svg .fault-only.visible{opacity:1}.network-svg .rain-line{stroke:#72C9FF;stroke-width:1.2;opacity:.52;animation:rainfall .8s linear infinite}.network-svg .pulse{animation:pulse 1.3s ease-in-out infinite}.network-svg .dish-rotate{transform-box:fill-box;transform-origin:center;transition:transform .35s}.network-svg .breaker-arm{transition:transform .25s}.network-svg #alarmFlow.visible{animation:alarmDrift 1.8s ease-in-out infinite alternate}.network-svg .is-fault .fault-hardware{stroke:#F43F5E!important;filter:url(#faultGlow)}@keyframes flow{to{stroke-dashoffset:-32}}@keyframes alarmDrift{from{transform:translateX(-5px)}to{transform:translateX(5px)}}@keyframes rainfall{to{transform:translate(14px,18px)}}@keyframes pulse{50%{opacity:.35}}
+@media(max-width:1500px){.brand{min-width:265px}.brand-title{font-size:13px}.brand-sub{font-size:11px}.top-controls{gap:5px}.btn{padding:0 8px}.select-wrap{min-width:185px}.kpi-chip{padding:5px 7px}.kpi-chip .k-label{font-size:11px}}
+@media(max-width:1180px){.app-shell{padding:12px;grid-template-rows:auto auto auto}.topbar{min-height:58px;height:auto;padding:10px;align-items:flex-start;flex-wrap:wrap}.brand{min-width:100%;}.top-controls{justify-content:flex-start;flex-wrap:wrap}.topology-head{height:auto;min-height:44px;align-items:flex-start;flex-direction:column;padding:9px 12px}.kpi-strip{width:100%;justify-content:flex-start;flex-wrap:wrap}.svg-wrap{overflow-x:auto}.network-svg{min-width:1180px}.workbench{grid-template-columns:1fr}.work-card{min-height:330px}.workbench{min-height:0}}
+@media(max-width:700px){.app-shell{padding:8px;gap:9px}.top-controls>*{flex:1 1 auto}.select-wrap{min-width:100%}.top-controls .btn{flex:1}.topology-card{grid-template-rows:auto auto auto}.topology-heading{white-space:normal}.kpi-chip{flex:1 1 calc(50% - 7px)}.hardware-ribbon{min-height:48px;align-items:flex-start;flex-wrap:wrap;padding:8px 10px;gap:5px}.ribbon-vendor{margin-left:0;width:100%;white-space:normal}.card-head{height:auto;min-height:43px;flex-wrap:wrap;padding:8px 10px}.head-actions{flex-wrap:wrap}.search-input{width:110px}.rca-grid{grid-template-columns:1fr}.runbook{grid-template-columns:1fr}.loopback{align-items:flex-start}.modal-backdrop{padding:8px}.modal{width:100%;max-height:94vh}.report{padding:17px}.report-checks{grid-template-columns:1fr}}
+@media print{body{background:#fff!important;color:#111!important}.app-shell,.modal-backdrop:not(#reportModal),#reportModal .modal-head,#reportModal .modal-foot{display:none!important}#reportModal{display:block!important;position:static!important;background:#fff!important;padding:0!important;backdrop-filter:none!important}#reportModal .modal{display:block!important;width:100%!important;max-height:none!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:#fff!important}#reportModal .modal-body{padding:0!important;overflow:visible!important}#reportContent{display:block!important;border:0!important;border-radius:0!important;padding:0!important}.report{padding:0!important}.report h2{break-after:avoid}.report table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div>
+        <div class="brand-title">Telecom Network KPI Analytics &amp; Automated RCA Copilot</div>
+        <div class="brand-sub">Mostafa Kamel Elsoudy · Python / SQL / Rule-Based Alarm Correlation &amp; KPI Anomaly Engine</div>
+      </div>
+    </div>
+    <div class="top-controls">
+      <div class="select-wrap"><select id="presetSelect" aria-label="Select preset incident">
+        <option value="healthy">Healthy Network</option>
+        <option value="fiber">Fiber Cut (34 km)</option>
+        <option value="rain">Heavy Rain on Microwave</option>
+        <option value="oneway">One-Way Low RSL (Hardware Fault)</option>
+        <option value="sidelobe">Dish Side-Lobe Misalignment</option>
+        <option value="power">Site Power Outage (-48V Battery)</option>
+        <option value="mismatch">Normal Power / Link Down (Trace Mismatch)</option>
+        <option value="custom">Custom / Uploaded CSV</option>
+      </select></div>
+      <input id="csvUpload" type="file" accept=".csv,text/csv" class="hidden">
+      <button class="btn" id="uploadBtn" title="Upload a telemetry CSV"><span class="icon">↑</span> Upload CSV</button>
+      <button class="btn" id="editBtn"><span class="icon">✎</span> Edit Raw Logs</button>
+      <button class="btn primary" id="runBtn"><span class="icon">▶</span> Run Correlation Engine</button>
+      <button class="btn success" id="reportBtn"><span class="icon">▤</span> Export RCA Report</button>
+      <button class="btn" id="engineBtn"><span class="icon">⌘</span> View Python / SQL Engine</button>
+    </div>
+  </header>
+
+  <main class="topology-card">
+    <div class="topology-head">
+      <div class="topology-heading"><span class="live-dot" id="networkDot"></span><strong>End-to-End Network Digital Twin</strong><span class="eyebrow">Live telemetry view</span></div>
+      <div class="kpi-strip">
+        <div class="kpi-chip"><span class="k-label">Microwave RSL</span><span class="k-value mono" id="kpiRsl">−39 dBm</span></div>
+        <div class="kpi-chip"><span class="k-label">Optical Rx</span><span class="k-value mono" id="kpiOptical">−12 dBm</span></div>
+        <div class="kpi-chip"><span class="k-label">DC Bus</span><span class="k-value mono" id="kpiVoltage">−53.6 V</span></div>
+        <div class="kpi-chip"><span class="k-label">Max |Z|</span><span class="k-value mono" id="kpiZ">0.5</span></div>
+        <div class="kpi-chip"><span class="k-label">Root Cause</span><span class="k-value" id="kpiRoot">None</span></div>
+      </div>
+    </div>
+    <div class="svg-wrap">
+      <svg class="network-svg" id="networkSvg" viewBox="0 0 1720 350" role="img" aria-label="Interactive telecom network schematic with five network stages">
+        <defs>
+          <pattern id="cadGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#26364D" stroke-width=".65" opacity=".38"/><circle cx="0" cy="0" r="1" fill="#4A607D" opacity=".45"/></pattern>
+          <linearGradient id="stageFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243A" stop-opacity=".48"/><stop offset="1" stop-color="#0A111D" stop-opacity=".18"/></linearGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#71849C"/><stop offset=".45" stop-color="#26384F"/><stop offset="1" stop-color="#101A29"/></linearGradient>
+          <linearGradient id="dish" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9E6F5" stop-opacity=".9"/><stop offset=".5" stop-color="#60758F"/><stop offset="1" stop-color="#24364B"/></linearGradient>
+          <linearGradient id="fiberViolet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38BDF8"/><stop offset=".5" stop-color="#A78BFA"/><stop offset="1" stop-color="#F0ABFC"/></linearGradient>
+          <radialGradient id="fresnelFill"><stop offset="0" stop-color="#38BDF8" stop-opacity=".02"/><stop offset=".72" stop-color="#38BDF8" stop-opacity=".11"/><stop offset="1" stop-color="#38BDF8" stop-opacity=".015"/></radialGradient>
+          <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="faultGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 .4 0 .12 0 0 0 0 0 .12 0 0 0 0 0 .7 0" result="r"/><feMerge><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <marker id="arrowCyan" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#38BDF8"/></marker>
+          <marker id="arrowViolet" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#A78BFA"/></marker>
+          <clipPath id="stageClip"><rect x="0" y="0" width="1720" height="350" rx="10"/></clipPath>
+        </defs>
+        <g clip-path="url(#stageClip)">
+          <rect width="1720" height="350" fill="#080E18"/><rect width="1720" height="350" fill="url(#cadGrid)" opacity=".75"/>
+          <path d="M0 174H1720" stroke="#31445D" stroke-width="1" opacity=".3" stroke-dasharray="3 7"/>
+          <!-- Continuous transport links behind the equipment -->
+          <path class="signal-line" d="M292 174H365" marker-end="url(#arrowCyan)"/>
+          <path class="signal-line" d="M690 174H755" marker-end="url(#arrowCyan)"/>
+          <path class="signal-line" d="M1007 174H1072" marker-end="url(#arrowCyan)"/>
+          <path class="signal-line" d="M1397 174H1465" marker-end="url(#arrowCyan)"/>
+          <path class="signal-line secondary" d="M292 185H365M690 185H755M1007 185H1072M1397 185H1465"/>
+
+          <!-- STAGE 1 -->
+          <g class="stage" data-stage="1" tabindex="0" role="button" aria-label="Inspect Access Site and Power">
+            <path class="stage-bg" d="M18 43Q18 36 27 36H300Q309 36 309 45V330H18Z"/>
+            <text class="stage-kicker" x="34" y="24">01 / ACCESS &amp; SITE POWER</text><text class="stage-title" x="34" y="57">Access Site &amp; Power (−48V)</text>
+            <!-- Lattice tower -->
+            <g stroke="#60758F" stroke-width="2" fill="none" opacity=".92">
+              <path d="M64 91L42 237M64 91L104 237M42 237H104M49 191H96M55 150H92M60 117H83M47 202L96 150M52 166L91 205M58 125L88 166M61 150L82 117M49 191L92 150M55 150L96 191"/>
+              <path d="M64 91L64 70M55 79H74M58 68H70" stroke-width="2.5"/>
+              <path d="M42 237L35 244M104 237L112 244" stroke-width="3"/>
+            </g>
+            <!-- Parabolic dish + ODU -->
+            <g id="accessDish" transform="translate(112 101)">
+              <path d="M0 -28Q-38 0 0 28Q-15 0 0 -28Z" fill="url(#dish)" stroke="#9BAFC7" stroke-width="1.3"/>
+              <path d="M-1 -27Q-24 0 -1 27" fill="none" stroke="#DCE8F5" stroke-width="1.1"/>
+              <path d="M0 0L23 0" stroke="#8297B2" stroke-width="2"/><circle cx="24" cy="0" r="4" fill="#38BDF8" stroke="#BDEBFF"/>
+              <path d="M-2 0L-15 18" stroke="#8297B2" stroke-width="2"/>
+            </g>
+            <text class="micro" x="124" y="73">Dish + ODU</text><text class="micro" x="124" y="86">PA / LNPA</text>
+            <!-- IF coax cable and IDU -->
+            <path d="M136 102C168 114 164 177 214 195" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3"/>
+            <text class="micro" x="147" y="156">IF cable</text><text class="micro" x="147" y="169">−48V + IF + control</text>
+            <g transform="translate(212 188)">
+              <path d="M0 0H79L86 8V45H0Z" fill="url(#metal)" stroke="#7D91AA" stroke-width="1.2"/>
+              <path d="M7 8H78M7 16H78M7 24H78M7 32H78" stroke="#9DB0C6" stroke-width="1" opacity=".55"/>
+              <circle cx="10" cy="39" r="2" fill="#10B981"/><circle cx="19" cy="39" r="2" fill="#38BDF8"/>
+              <text x="29" y="28" font-size="10" fill="#E5EDF7">IDU</text>
+            </g>
+            <text class="micro" x="215" y="245">MMU / NPU</text>
+            <!-- Power plant -->
+            <g transform="translate(34 263)">
+              <path d="M0 0H270V58H0Z" fill="#101B2A" stroke="#52657D" stroke-width="1" rx="6"/>
+              <text x="10" y="14" font-size="10" font-weight="700" fill="#D7E3F2">−48V DC RECTIFIER &amp; BATTERY</text>
+              <g transform="translate(10 23)"><rect width="42" height="25" rx="3" fill="#1C2B3D" stroke="#71859D"/><rect x="6" y="5" width="30" height="15" rx="2" fill="#0A111B" stroke="#40556D"/><path d="M20 2V5M17 1H23" stroke="#9FB2C9"/><text x="21" y="16" text-anchor="middle" font-size="10" fill="#A9BED4">BAT</text></g>
+              <g transform="translate(60 23)"><rect width="55" height="25" rx="3" fill="#1C2B3D" stroke="#71859D"/><path d="M7 7H48M7 13H48M7 19H48" stroke="#536B85"/><text x="27" y="16" text-anchor="middle" font-size="10" fill="#D8E4F1">RECT.</text></g>
+              <text id="power-voltage" x="125" y="39" class="mono-text">−53.6 V</text>
+              <rect x="124" y="44" width="62" height="5" rx="2.5" fill="#26384D"/><rect id="voltage-fill" x="124" y="44" width="52" height="5" rx="2.5" fill="#10B981"/>
+              <g transform="translate(194 22)"><rect width="31" height="27" rx="4" fill="#18283A" stroke="#647A94"/><path d="M8 8H23" stroke="#A9B9CB" stroke-width="1.5"/><path id="llvd-arm" class="breaker-arm" d="M15.5 8V21" stroke="#A9B9CB" stroke-width="1.8"/><circle id="llvd-light" cx="25" cy="5" r="3" fill="#10B981"/><text x="15" y="39" text-anchor="middle" font-size="10" fill="#C4D1E0">LLVD</text></g>
+              <g transform="translate(233 22)"><rect width="31" height="27" rx="4" fill="#18283A" stroke="#647A94"/><path d="M8 8H23" stroke="#A9B9CB" stroke-width="1.5"/><path id="blvd-arm" class="breaker-arm" d="M15.5 8V21" stroke="#A9B9CB" stroke-width="1.8"/><circle id="blvd-light" cx="25" cy="5" r="3" fill="#10B981"/><text x="15" y="39" text-anchor="middle" font-size="10" fill="#C4D1E0">BLVD</text></g>
+            </g>
+            <text class="micro" x="35" y="339">LLVD −46V: mobile load shed</text><text class="micro" x="178" y="339">BLVD −43.2V: TX protected</text>
+          </g>
+
+          <!-- STAGE 2 -->
+          <g class="stage" data-stage="2" tabindex="0" role="button" aria-label="Inspect Microwave Link">
+            <path class="stage-bg" d="M322 43Q322 36 331 36H719Q728 36 728 45V330H322Z"/>
+            <text class="stage-kicker" x="340" y="24">02 / RADIO TRANSPORT</text><text class="stage-title" x="340" y="57">Microwave Link</text>
+            <text class="micro" x="340" y="75">12.4 km point-to-point hop</text>
+            <!-- Fresnel zone -->
+            <ellipse cx="525" cy="151" rx="151" ry="64" fill="url(#fresnelFill)" stroke="#38BDF8" stroke-opacity=".42" stroke-dasharray="5 5"/>
+            <ellipse cx="525" cy="151" rx="151" ry="34" fill="none" stroke="#10B981" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 5"/>
+            <text class="micro" x="478" y="96" fill="#8DDBFF">60% Fresnel clearance</text><text class="micro" x="500" y="111">k = 1.33</text>
+            <!-- Dish towers -->
+            <g stroke="#6B8099" stroke-width="2" fill="none"><path d="M374 177L361 230M374 177L389 230M361 230H389M658 177L645 230M658 177L672 230M645 230H672"/></g>
+            <g class="dish-rotate" id="nearMicrowaveDish" transform="translate(382 145)"><path d="M0 -29Q-39 0 0 29Q-14 0 0 -29Z" fill="url(#dish)" stroke="#A8BCD3" stroke-width="1.2"/><path d="M0 0H19" stroke="#9DB2CA" stroke-width="2"/><circle cx="20" cy="0" r="4" fill="#38BDF8"/><path d="M0 0L-11 17" stroke="#8297B2" stroke-width="2"/></g>
+            <g transform="translate(650 145) scale(-1 1)"><path d="M0 -29Q-39 0 0 29Q-14 0 0 -29Z" fill="url(#dish)" stroke="#A8BCD3" stroke-width="1.2"/><path d="M0 0H19" stroke="#9DB2CA" stroke-width="2"/><circle cx="20" cy="0" r="4" fill="#38BDF8"/><path d="M0 0L-11 17" stroke="#8297B2" stroke-width="2"/></g>
+            <!-- Main lobe and side lobes -->
+            <path d="M402 145L637 137L637 153Z" fill="#38BDF8" opacity=".15" stroke="#38BDF8" stroke-opacity=".6"/>
+            <path d="M403 140Q452 115 487 141M403 151Q450 178 487 151M565 141Q602 117 636 140M565 151Q603 179 636 151" fill="none" stroke="#A78BFA" stroke-width="1.2" opacity=".6"/>
+            <path d="M405 145H633" stroke="#38BDF8" stroke-width="2" stroke-dasharray="7 5" class="signal-line"/>
+            <path d="M405 151H633" stroke="#A78BFA" stroke-width="1.2" stroke-dasharray="3 6" class="signal-line secondary"/>
+            <text class="micro" x="493" y="137" fill="#9DE2FF">Main lobe</text><text class="micro" x="425" y="185">Side-lobe</text><text class="micro" x="582" y="185">Side-lobe</text>
+            <g id="sideLobeHighlight" class="fault-only" transform="translate(0 0)"><path d="M405 151Q454 178 487 151" fill="none" stroke="#F43F5E" stroke-width="3" filter="url(#faultGlow)"/><path d="M405 151Q454 178 487 151" fill="none" stroke="#F43F5E" stroke-width="7" opacity=".14"/></g>
+            <!-- rain overlay -->
+            <g id="rainOverlay" class="fault-only">
+              <path class="rain-line" d="M418 85l-9 21M448 78l-9 21M478 86l-9 21M508 78l-9 21M538 86l-9 21M568 78l-9 21M598 86l-9 21M628 78l-9 21M658 86l-9 21M688 78l-9 21"/>
+              <path class="rain-line" d="M431 111l-9 21M461 104l-9 21M491 112l-9 21M521 104l-9 21M551 112l-9 21M581 104l-9 21M611 112l-9 21M641 104l-9 21M671 112l-9 21" style="animation-delay:-.35s"/>
+              <text x="552" y="91" font-size="11" fill="#8DDCFF">RAIN FADE</text>
+            </g>
+            <!-- radio readouts -->
+            <g transform="translate(342 242)"><rect width="172" height="61" rx="6" fill="#0C1725" stroke="#334A63"/><text x="10" y="16" font-size="10" fill="#8DA2BA">CARRIER / POWER CONTROL</text><text x="10" y="33" class="mono-text">18 GHz + 80 GHz SDB</text><text x="10" y="49" font-size="10" fill="#A5B4C8">ATPC ↑  ·  ACM adaptive QAM</text></g>
+            <g transform="translate(525 242)"><rect width="176" height="61" rx="6" fill="#0C1725" stroke="#334A63"/><text x="10" y="16" font-size="10" fill="#8DA2BA">POLARIZATION / LINK</text><text x="10" y="33" class="mono-text">XPIC · XPD 31 dB</text><text x="10" y="49" font-size="10" fill="#A5B4C8">High / Low ODU · 1024QAM</text></g>
+            <g id="hardwareSuspect" class="fault-only"><path d="M372 209H685" stroke="#F59E0B" stroke-dasharray="4 4"/><rect x="424" y="194" width="212" height="22" rx="5" fill="#3A2414" stroke="#F59E0B"/><text x="530" y="209" text-anchor="middle" font-size="10" fill="#F9C56B">CHECK FAR-END PA / NEAR-END LNPA</text></g>
+            <g id="asymDiagnostic" class="fault-only"><rect x="365" y="216" width="320" height="20" rx="5" fill="#301923" stroke="#F43F5E"/><text x="525" y="230" text-anchor="middle" font-size="10" fill="#FDA4AF">RECIPROCAL PATH · GENERAL LOS / ALIGNMENT RULED OUT</text><path d="M410 222L456 232M456 222L410 232" stroke="#F43F5E" stroke-width="1.5"/></g>
+            <text id="mwScenarioNote" x="342" y="322" font-size="10" fill="#91A3BA">Traffic path: protected microwave transport</text>
+          </g>
+
+          <!-- STAGE 3 -->
+          <g class="stage" data-stage="3" tabindex="0" role="button" aria-label="Inspect SDH Ring">
+            <path class="stage-bg" d="M742 43Q742 36 751 36H1017Q1026 36 1026 45V330H742Z"/>
+            <text class="stage-kicker" x="760" y="24">03 / SYNCHRONOUS AGGREGATION</text><text class="stage-title" x="760" y="57">SDH Ring</text>
+            <text class="micro" x="760" y="75">STM-16 / EoSDH · GFP · VCAT · LCAS</text>
+            <ellipse cx="884" cy="166" rx="103" ry="63" class="ring-working"/>
+            <ellipse cx="884" cy="166" rx="83" ry="48" class="ring-standby"/>
+            <g fill="#14263A" stroke="#6C829B" stroke-width="1.3"><circle cx="884" cy="103" r="14"/><circle cx="987" cy="166" r="14"/><circle cx="884" cy="229" r="14"/><circle cx="781" cy="166" r="14"/></g>
+            <g fill="#B9CADD" font-size="10" text-anchor="middle"><text x="884" y="106">A</text><text x="987" y="169">B</text><text x="884" y="232">C</text><text x="781" y="169">D</text></g>
+            <path d="M884 103Q950 104 987 166Q950 228 884 229Q817 228 781 166Q817 104 884 103" fill="none" stroke="#10B981" stroke-width="2.5" opacity=".85"/>
+            <path d="M884 118Q939 118 970 166Q939 214 884 214Q829 214 798 166Q829 118 884 118" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <text x="884" y="157" text-anchor="middle" font-size="11" fill="#D8E8F7">WORKING</text><text x="884" y="174" text-anchor="middle" font-size="10" fill="#8DDCFF">STANDBY</text>
+            <g transform="translate(770 263)"><rect width="230" height="42" rx="6" fill="#0C1725" stroke="#334A63"/><text x="12" y="17" font-size="10" fill="#8DA2BA">AUTOMATIC RING PROTECTION</text><text x="12" y="32" class="mono-text" fill="#9AE6CC">&lt; 50 ms · SNCP / MSP</text></g>
+          </g>
+
+          <!-- STAGE 4 -->
+          <g class="stage" data-stage="4" tabindex="0" role="button" aria-label="Inspect DWDM Fiber">
+            <path class="stage-bg" d="M1040 43Q1040 36 1049 36H1417Q1426 36 1426 45V330H1040Z"/>
+            <text class="stage-kicker" x="1058" y="24">04 / OPTICAL TRANSPORT</text><text class="stage-title" x="1058" y="57">DWDM Fiber (80 km)</text>
+            <text class="micro" x="1058" y="75">G.652 / G.655 · 1550 nm C-Band ITU grid</text>
+            <!-- Wavelength channels -->
+            <g fill="none" stroke-width="2.1" opacity=".95">
+              <path d="M1062 112C1102 112 1108 129 1144 129H1376" stroke="#38BDF8"/>
+              <path d="M1062 121C1102 121 1108 138 1144 138H1376" stroke="#A78BFA"/>
+              <path d="M1062 130C1102 130 1108 147 1144 147H1376" stroke="#F0ABFC"/>
+              <path d="M1062 139C1102 139 1108 156 1144 156H1376" stroke="#10B981"/>
+              <path d="M1062 148C1102 148 1108 165 1144 165H1376" stroke="#F59E0B"/>
+            </g>
+            <g transform="translate(1138 99)"><path d="M0 0L47 12L47 67L0 79Z" fill="#18263A" stroke="#8A9EB8" stroke-width="1.2"/><path d="M8 11L38 20V57L8 67Z" fill="#0A111D" stroke="#536A85"/><path d="M12 18L34 27M12 30L34 39M12 42L34 51" stroke="#A78BFA" stroke-width="2"/><text x="23" y="93" text-anchor="middle" font-size="10">ROADM / WSS</text></g>
+            <g transform="translate(1220 112)"><path d="M0 0L42 0L55 28L42 56H0L-12 28Z" fill="#25364B" stroke="#8CA1BA" stroke-width="1.2"/><path d="M4 12H38M4 22H38M4 32H38M4 42H38" stroke="#A5B7CC" opacity=".65"/><text x="21" y="73" text-anchor="middle" font-size="10">EDFA</text></g>
+            <g transform="translate(1311 105)"><rect width="83" height="65" rx="7" fill="url(#metal)" stroke="#8CA1BA"/><path d="M9 13H74M9 24H74M9 35H74M9 46H74" stroke="#A8B9CC" opacity=".55"/><circle cx="12" cy="56" r="3" fill="#10B981"/><circle cx="23" cy="56" r="3" fill="#38BDF8"/><text x="45" y="28" text-anchor="middle" font-size="10" fill="#F0F5FC">100G</text><text x="45" y="41" text-anchor="middle" font-size="10" fill="#D2DEED">COHERENT DSP</text><text x="41" y="83" text-anchor="middle" font-size="10">No DCM</text></g>
+            <text x="1224" y="91" class="micro">OSNR 24.8 dB</text>
+            <!-- OLP fibers -->
+            <path d="M1062 210H1394" stroke="#10B981" stroke-width="3" fill="none" class="signal-line"/>
+            <path d="M1062 239H1394" stroke="#A78BFA" stroke-width="2" fill="none" stroke-dasharray="7 5" class="signal-line secondary"/>
+            <path d="M1080 210L1100 225L1080 239" fill="none" stroke="#9EB2CA" stroke-width="1.2"/>
+            <text x="1110" y="204" font-size="10" fill="#8DE0BE">1+1 OLP · Working fiber</text><text x="1110" y="255" font-size="10" fill="#C2B0F5">Standby fiber</text>
+            <text x="1322" y="204" class="mono-text">80 km</text>
+            <!-- Cut marker and directional alarm pills -->
+            <g id="fiberCutMarker" class="fault-only"><path d="M1258 194L1274 225M1274 194L1258 225" stroke="#F43F5E" stroke-width="4" filter="url(#faultGlow)"/><circle cx="1266" cy="210" r="17" fill="none" stroke="#F43F5E" stroke-width="1.5" class="pulse"/><text x="1266" y="185" text-anchor="middle" font-size="10" fill="#FDA4AF">34 km CUT</text></g>
+            <g id="alarmFlow" class="fault-only">
+              <rect x="1172" y="272" width="48" height="20" rx="5" fill="#4A1722" stroke="#F43F5E"/><text x="1196" y="286" text-anchor="middle" font-size="10" fill="#FDA4AF">LOS</text>
+              <rect x="1230" y="272" width="48" height="20" rx="5" fill="#493314" stroke="#F59E0B"/><text x="1254" y="286" text-anchor="middle" font-size="10" fill="#F9D28C">AIS</text>
+              <rect x="1288" y="272" width="66" height="20" rx="5" fill="#2D214A" stroke="#A78BFA"/><text x="1321" y="286" text-anchor="middle" font-size="10" fill="#D6C8FF">BDI / RDI</text>
+              <text x="1264" y="307" text-anchor="middle" font-size="10" fill="#AAB9CD">OLP switches to standby in 38 ms</text><text x="1264" y="324" text-anchor="middle" font-size="10" fill="#AAB9CD">AIS downstream ↓ · BDI / RDI upstream ↑</text>
+            </g>
+            <text id="opticalStateText" x="1060" y="312" font-size="10" fill="#8EDDBF">Primary + standby paths healthy</text>
+          </g>
+
+          <!-- STAGE 5 -->
+          <g class="stage" data-stage="5" tabindex="0" role="button" aria-label="Inspect IP MPLS Core and NMS">
+            <path class="stage-bg" d="M1440 43Q1440 36 1449 36H1692Q1701 36 1701 45V330H1440Z"/>
+            <text class="stage-kicker" x="1458" y="24">05 / PACKET CORE &amp; OPERATIONS</text><text class="stage-title" x="1458" y="57">IP/MPLS Core &amp; NMS</text>
+            <!-- Router -->
+            <g transform="translate(1482 82)">
+              <path d="M0 12L18 0H171L190 12V107L171 119H18L0 107Z" fill="url(#metal)" stroke="#8297B1" stroke-width="1.3"/>
+              <path d="M14 23H176V91H14Z" fill="#0B1421" stroke="#40556E"/>
+              <g stroke="#7E93AC" stroke-width="2" fill="none"><path d="M30 42H68M49 28V56M121 42H159M140 28V56M30 72H68M49 58V86M121 72H159M140 58V86"/><path d="M37 42L49 30L61 42M128 42L140 30L152 42M37 72L49 60L61 72M128 72L140 60L152 72"/></g>
+              <circle cx="20" cy="101" r="3" fill="#10B981"/><circle cx="31" cy="101" r="3" fill="#38BDF8"/>
+              <text x="95" y="17" text-anchor="middle" font-size="10" fill="#DCE7F4">MPLS PE / LSR ROUTER</text>
+              <text x="95" y="111" text-anchor="middle" font-size="10" fill="#C5D3E4">Label Push / Swap / Pop</text>
+            </g>
+            <g transform="translate(1478 225)"><rect width="205" height="77" rx="7" fill="#0C1725" stroke="#40566F"/><text x="12" y="17" font-size="10" fill="#8DA2BA">ROUTING / CLOCK / LINK</text><text x="12" y="34" class="mono-text">OSPF Area 0 · LACP / PLA</text><text x="12" y="50" class="mono-text">SyncE + PTP 1588v2</text><path d="M12 60H192" stroke="#2C4057"/><text x="12" y="72" font-size="10" fill="#8DDCFF">DCN: GNE → Non-GNE → RCA</text></g>
+            <path d="M1580 201V222" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3 4"/>
+          </g>
+
+          <!-- Fault-specific visual cues -->
+          <g id="fiberAlarmBadge" class="fault-only"><rect x="1084" y="83" width="58" height="22" rx="6" fill="#4A1722" stroke="#F43F5E"/><text x="1113" y="98" text-anchor="middle" font-size="10" fill="#FDA4AF">LOS</text></g>
+          <g id="powerAlarmBadge" class="fault-only"><rect x="39" y="235" width="105" height="19" rx="5" fill="#4A1722" stroke="#F43F5E"/><text x="91" y="248" text-anchor="middle" font-size="10" fill="#FDA4AF">AC MAINS FAIL</text></g>
+          <g id="linkDownBadge" class="fault-only"><rect x="1485" y="65" width="104" height="20" rx="5" fill="#4A1722" stroke="#F43F5E"/><text x="1537" y="79" text-anchor="middle" font-size="10" fill="#FDA4AF">LINK DOWN</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="hardware-ribbon"><span class="ribbon-stage" id="ribbonStage">Stage 1 · Access Site &amp; Power</span><span class="ribbon-copy" id="ribbonCopy">Tower, parabolic dish, ODU (PA/LNPA), IF coax, IDU, −48V rectifier and battery plant.</span><span class="ribbon-vendor" id="ribbonVendor">Ericsson: MINI-LINK RAU / MMU · Huawei: RTN</span></div>
+  </main>
+
+  <section class="workbench">
+    <article class="work-card">
+      <div class="card-head">
+        <div class="card-title">Live Alarm Stream &amp; Correlation Table <span class="count" id="alarmCount">0 rows</span></div>
+        <div class="head-actions">
+          <label class="toggle-label"><input type="checkbox" id="hideSecondary" checked> Hide secondary alarms</label>
+          <select class="filter-select" id="tableFilter" aria-label="Filter table"><option value="all">All rows</option><option value="active">Active alarms</option><option value="suppressed">Suppressed</option><option value="kpi">KPI telemetry</option></select>
+          <input class="search-input" id="tableSearch" type="search" placeholder="Search node / alarm…" aria-label="Search alarms">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="alarm-table"><thead><tr><th>Time</th><th>Node</th><th>Layer</th><th>Alarm / Metric</th><th>Value</th><th>Z-score</th><th>Correlation result</th></tr></thead><tbody id="alarmRows"></tbody></table>
+        <div id="tableEmpty" class="empty-state hidden">No rows match the current filters.</div>
+      </div>
+      <div class="table-foot"><span id="tableSummary">0 raw alarms · 0 suppressed symptoms</span><span id="tableFootRight" class="mono">LOCAL CSV ENGINE</span></div>
+    </article>
+
+    <article class="work-card">
+      <div class="tabbar">
+        <button class="tab-btn active" data-tab="scope">Live Signal Scope (SVG)</button>
+        <button class="tab-btn" data-tab="rca">Root Cause &amp; Field Action Plan</button>
+        <span class="dim" style="margin-left:auto;font-size:11px" id="scopeLiveLabel">AUTO · 15 MIN WINDOW</span>
+      </div>
+      <div class="tab-content" id="scopeTab">
+        <div class="scope-toolbar">
+          <button class="scope-mode" data-scope="otdr">OTDR Trace</button>
+          <button class="scope-mode active" data-scope="mw">Microwave RSL &amp; QAM</button>
+          <button class="scope-mode" data-scope="kpi">15-min KPI Z-Score</button>
+        </div>
+        <div id="scopeCanvas"></div>
+        <div class="scope-caption"><span id="scopeCaptionLeft">RSL measured at near end · overload −18 dBm · sensitivity −74 dBm</span><span class="mono" id="scopeCaptionRight">FADE MARGIN 35 dB</span></div>
+      </div>
+      <div class="tab-content hidden" id="rcaTab">
+        <div class="rca-grid">
+          <div class="rca-summary"><div class="eyebrow">Pinned root cause</div><h3 id="rootTitle">No active root cause</h3><p id="rootDescription">All monitored KPIs are within their configured baseline ranges.</p><div class="proof-line"><span>Evidence</span><strong id="rootEvidence">No |Z| ≥ 3 events</strong></div></div>
+          <div class="rca-summary"><div class="eyebrow">Correlation result</div><h3 id="compressionTitle">0 alarms → 0 root causes</h3><p id="compressionDescription">No alarm storm is present. The engine will pin a physical-layer event when its evidence crosses the anomaly threshold.</p><div class="proof-line"><span>Suppressed symptoms</span><strong id="suppressedCount">0</strong></div></div>
+          <div class="runbook" id="runbook"></div>
+          <div class="loopback">
+            <strong>Safe Loopback Tester</strong>
+            <select id="loopTarget" aria-label="Loopback target"><option value="gne">GNE node</option><option value="non-gne">Non-GNE remote node</option></select>
+            <select id="loopDirection" aria-label="Loopback direction"><option value="inward">Inward (Terminal)</option><option value="outward">Outward (Facility)</option></select>
+            <button class="btn small primary" id="applyLoop">Apply test</button>
+            <button class="btn small" id="resetLoop">Reset</button>
+            <span class="loop-state" id="loopState">Ready · no loopback active</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+</div>
+
+<!-- Edit raw CSV modal -->
+<div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+  <div class="modal wide"><div class="modal-head"><h2 id="editTitle">Edit Raw Logs</h2><button class="close-btn" data-close="editModal" aria-label="Close">×</button></div>
+    <div class="modal-body"><p class="modal-note">Edit the telemetry rows below, then run the same CSV parser, Z-score calculation and causal suppression engine used for uploaded files. Required columns: <span class="mono">timestamp,node,layer,alarm_code,metric,value,baseline_mean,baseline_std</span>. Use <span class="mono">NONE</span> for KPI-only rows.</p><textarea id="rawEditor" class="raw-editor" spellcheck="false" aria-label="Raw CSV telemetry"></textarea></div>
+    <div class="modal-foot"><span class="muted" id="editValidation">CSV schema: 8 required columns · baseline_std must be greater than zero</span><div style="display:flex;gap:7px"><button class="btn" data-close="editModal">Cancel</button><button class="btn primary" id="runEditedBtn">Run Correlation Engine</button></div></div>
+  </div>
+</div>
+
+<!-- Python / SQL reference implementation -->
+<div class="modal-backdrop" id="engineModal" role="dialog" aria-modal="true" aria-labelledby="engineTitle">
+  <div class="modal wide"><div class="modal-head"><h2 id="engineTitle">Python / SQL Engine · Reference Backend</h2><button class="close-btn" data-close="engineModal" aria-label="Close">×</button></div>
+    <div class="modal-body"><p class="modal-note">The browser application executes the same pipeline in vanilla JavaScript. These Pandas and PostgreSQL examples show how to move the validated CSV pipeline into a production NOC service without changing the correlation rules.</p>
+      <div class="code-tabs"><button class="code-tab active" data-code="python">Python (Pandas)</button><button class="code-tab" data-code="sql">SQL Window Query</button><button class="code-tab" data-code="flow">Pipeline &amp; Rule Map</button></div>
+      <div class="code-view active" id="code-python"><p class="code-caption">CSV ingestion, Z-score anomaly detection, parent-child suppression and root-cause pinning.</p><pre><code>import pandas as pd
+
+REQUIRED = [
+    "timestamp", "node", "layer", "alarm_code", "metric",
+    "value", "baseline_mean", "baseline_std"
+]
+LAYER_ORDER = {"Access": 1, "Microwave": 2, "SDH": 3,
+               "Optical": 4, "IP": 5}
+ROOT_PRIORITY = {
+    "AC_MAINS_FAIL": (1, 1), "DC_BUS_LOW": (1, 2), "FIBER_CUT": (4, 1),
+    "MW_RAIN_FADE": (2, 1), "FE_PA_OUTPUT_LOW": (2, 1),
+    "NE_LNPA_GAIN_LOW": (2, 1), "MW_ALIGNMENT_ERROR": (2, 1),
+    "MW_LOS": (2, 1), "OPTICAL_LOS": (4, 2),
+    "OPTICAL_RX_LOW": (4, 3), "MW_RSL_LOW": (2, 5),
+}
+PARENT_CHILD = {
+    "FIBER_CUT": {"OPTICAL_LOS", "OPTICAL_RX_LOW", "LOF", "MS_AIS",
+                   "BDI_RDI", "CRC_HIGH", "OSPF_DOWN", "IP_LINK_DOWN"},
+    "AC_MAINS_FAIL": {"LOW_BATTERY", "RRU_DOWN", "MW_LOS", "LOF", "MS_AIS", "BDI_RDI", "CRC_HIGH", "OSPF_DOWN", "IP_LINK_DOWN"},
+    "DC_BUS_LOW": {"LOW_BATTERY", "RRU_DOWN", "MW_LOS", "OSPF_DOWN"},
+    "MW_RAIN_FADE": {"MW_RSL_LOW", "QAM_DOWNGRADE", "CRC_HIGH",
+                      "CAPACITY_DEGRADED"},
+    "FE_PA_OUTPUT_LOW": {"MW_RSL_LOW", "CRC_HIGH", "OSPF_DOWN"},
+    "NE_LNPA_GAIN_LOW": {"MW_RSL_LOW", "CRC_HIGH", "OSPF_DOWN"},
+    "MW_ALIGNMENT_ERROR": {"MW_RSL_LOW", "CRC_HIGH", "OSPF_DOWN"},
+    "MW_LOS": {"OSPF_DOWN", "IP_LINK_DOWN", "CRC_HIGH"},
+    "OPTICAL_LOS": {"LOF", "MS_AIS", "BDI_RDI", "CRC_HIGH", "OSPF_DOWN"},
+    "OPTICAL_RX_LOW": {"LOF", "MS_AIS", "BDI_RDI", "CRC_HIGH", "OSPF_DOWN"},
+    "MW_RSL_LOW": {"CRC_HIGH", "OSPF_DOWN"},
+}
+
+def correlate(csv_path: str) -> tuple[pd.DataFrame, pd.Series | None]:
+    df = pd.read_csv(csv_path)
+    missing = sorted(set(REQUIRED) - set(df.columns))
+    if missing:
+        raise ValueError(f"Missing CSV columns: {missing}")
+    for col in ("value", "baseline_mean", "baseline_std"):
+        df[col] = pd.to_numeric(df[col], errors="raise")
+    if (df["baseline_std"] <= 0).any():
+        raise ValueError("baseline_std must be greater than zero")
+
+    df["z_score"] = (df["value"] - df["baseline_mean"]) / df["baseline_std"]
+    df["is_anomaly"] = df["z_score"].abs() >= 3.0
+    df["layer_order"] = df["layer"].map(LAYER_ORDER).fillna(99)
+    inferred = {
+        "MW_RSL": ("MW_RSL_LOW", "low"), "MW_RSL_NE": ("MW_RSL_LOW", "low"),
+        "MW_RSL_FE": ("MW_RSL_LOW", "low"), "OPTICAL_RX_POWER": ("OPTICAL_RX_LOW", "low"),
+        "FIBER_EVENT": ("FIBER_CUT", "high"), "AC_INPUT_STATE": ("AC_MAINS_FAIL", "high"),
+        "DC_BUS_VOLTAGE": ("DC_BUS_LOW", "high"), "FE_PA_OUTPUT": ("FE_PA_OUTPUT_LOW", "low"),
+        "NE_LNPA_GAIN": ("NE_LNPA_GAIN_LOW", "low"), "AZIMUTH_ERROR_DEG": ("MW_ALIGNMENT_ERROR", "high"),
+        "RAIN_ATTENUATION": ("MW_RAIN_FADE", "high"), "MW_LINK_STATE": ("MW_LOS", "high"),
+        "MW_QAM_ORDER": ("QAM_DOWNGRADE", "low"), "OSPF_NEIGHBOR": ("OSPF_DOWN", "low"),
+        "RRU_STATUS": ("RRU_DOWN", "low"), "LLVD_STATE": ("LLVD_OPEN", "high"),
+        "BLVD_STATE": ("BLVD_OPEN", "high"), "IDU_STATUS": ("IDU_DOWN", "low"),
+        "BATTERY_DISCHARGE_STATE": ("LOW_BATTERY", "high")
+    }
+    for metric, (code, direction) in inferred.items():
+        mask = df["alarm_code"].eq("NONE") & df["metric"].eq(metric) & df["is_anomaly"]
+        mask &= df["z_score"].lt(-3) if direction == "low" else df["z_score"].ge(3)
+        df.loc[mask, "alarm_code"] = code
+    candidates = df[df["is_anomaly"] & df["alarm_code"].isin(ROOT_PRIORITY)].copy()
+    root = None
+    if not candidates.empty:
+        candidates["rule_layer"] = candidates["alarm_code"].map(lambda c: ROOT_PRIORITY[c][0])
+        candidates["rule_priority"] = candidates["alarm_code"].map(lambda c: ROOT_PRIORITY[c][1])
+        candidates["abs_z"] = candidates["z_score"].abs()
+        root = candidates.sort_values(
+            ["rule_layer", "rule_priority", "abs_z"],
+            ascending=[True, True, False]
+        ).iloc[0]
+    elif not df[df["is_anomaly"] & df["alarm_code"].ne("NONE")].empty:
+        root = df[df["is_anomaly"] & df["alarm_code"].ne("NONE")].assign(
+            abs_z=lambda x: x["z_score"].abs()
+        ).sort_values(["layer_order", "abs_z"], ascending=[True, False]).iloc[0]
+
+    df["correlation_status"] = "Within baseline"
+    df.loc[df["is_anomaly"], "correlation_status"] = "Correlated evidence"
+    if root is not None:
+        children = PARENT_CHILD.get(root["alarm_code"], set())
+        child_mask = df["alarm_code"].isin(children) & df["is_anomaly"]
+        df.loc[child_mask, "correlation_status"] = "Suppressed symptom"
+        df.loc[root.name, "correlation_status"] = "Pinned root cause"
+    return df, root</code></pre></div>
+      <div class="code-view" id="code-sql"><p class="code-caption">PostgreSQL-style window query. The rule map is explicit so the NOC can audit parent-child relationships.</p><pre><code>WITH scored AS (
+    SELECT t.*,
+           (value - baseline_mean) / NULLIF(baseline_std, 0) AS z_score,
+           ABS((value - baseline_mean) / NULLIF(baseline_std, 0)) AS abs_z,
+           CASE layer WHEN 'Access' THEN 1 WHEN 'Microwave' THEN 2
+                WHEN 'SDH' THEN 3 WHEN 'Optical' THEN 4 WHEN 'IP' THEN 5
+                ELSE 99 END AS layer_order
+    FROM telemetry_rows AS t
+    WHERE baseline_std > 0
+), normalized AS (
+    SELECT scored.*,
+      CASE
+        WHEN alarm_code <> 'NONE' THEN alarm_code
+        WHEN metric IN ('MW_RSL','MW_RSL_NE','MW_RSL_FE') AND z_score <= -3 THEN 'MW_RSL_LOW'
+        WHEN metric = 'OPTICAL_RX_POWER' AND z_score <= -3 THEN 'OPTICAL_RX_LOW'
+        WHEN metric = 'FIBER_EVENT' AND z_score >= 3 THEN 'FIBER_CUT'
+        WHEN metric = 'AC_INPUT_STATE' AND z_score >= 3 THEN 'AC_MAINS_FAIL'
+        WHEN metric = 'DC_BUS_VOLTAGE' AND z_score >= 3 THEN 'DC_BUS_LOW'
+        WHEN metric = 'FE_PA_OUTPUT' AND z_score <= -3 THEN 'FE_PA_OUTPUT_LOW'
+        WHEN metric = 'NE_LNPA_GAIN' AND z_score <= -3 THEN 'NE_LNPA_GAIN_LOW'
+        WHEN metric = 'AZIMUTH_ERROR_DEG' AND z_score >= 3 THEN 'MW_ALIGNMENT_ERROR'
+        WHEN metric = 'RAIN_ATTENUATION' AND z_score >= 3 THEN 'MW_RAIN_FADE'
+        WHEN metric = 'MW_LINK_STATE' AND z_score >= 3 THEN 'MW_LOS'
+        WHEN metric = 'MW_QAM_ORDER' AND z_score <= -3 THEN 'QAM_DOWNGRADE'
+        WHEN metric = 'OSPF_NEIGHBOR' AND z_score <= -3 THEN 'OSPF_DOWN'
+        WHEN metric = 'RRU_STATUS' AND z_score <= -3 THEN 'RRU_DOWN'
+        WHEN metric = 'LLVD_STATE' AND z_score >= 3 THEN 'LLVD_OPEN'
+        WHEN metric = 'BLVD_STATE' AND z_score >= 3 THEN 'BLVD_OPEN'
+        WHEN metric = 'IDU_STATUS' AND z_score <= -3 THEN 'IDU_DOWN'
+        WHEN metric = 'BATTERY_DISCHARGE_STATE' AND z_score >= 3 THEN 'LOW_BATTERY'
+        ELSE alarm_code
+      END AS effective_alarm_code
+    FROM scored
+), candidates AS (
+    SELECT *,
+      CASE effective_alarm_code
+        WHEN 'AC_MAINS_FAIL' THEN 1 WHEN 'DC_BUS_LOW' THEN 2
+        WHEN 'FIBER_CUT' THEN 1 WHEN 'MW_RAIN_FADE' THEN 1
+        WHEN 'FE_PA_OUTPUT_LOW' THEN 1 WHEN 'NE_LNPA_GAIN_LOW' THEN 1
+        WHEN 'MW_ALIGNMENT_ERROR' THEN 1 WHEN 'MW_LOS' THEN 1
+        WHEN 'OPTICAL_LOS' THEN 2 WHEN 'OPTICAL_RX_LOW' THEN 3
+        WHEN 'MW_RSL_LOW' THEN 5 ELSE 99
+      END AS rule_priority
+    FROM normalized
+    WHERE abs_z >= 3.0
+      AND effective_alarm_code IN ('AC_MAINS_FAIL','DC_BUS_LOW','FIBER_CUT',
+        'MW_RAIN_FADE','FE_PA_OUTPUT_LOW','NE_LNPA_GAIN_LOW',
+        'MW_ALIGNMENT_ERROR','MW_LOS','OPTICAL_LOS','OPTICAL_RX_LOW','MW_RSL_LOW')
+), candidate_pool AS (
+    SELECT * FROM candidates
+    UNION ALL
+    SELECT n.*, 99 AS rule_priority
+    FROM normalized n
+    WHERE n.abs_z >= 3.0 AND n.effective_alarm_code <> 'NONE'
+      AND NOT EXISTS (SELECT 1 FROM candidates)
+), pinned AS (
+    SELECT *, ROW_NUMBER() OVER (
+      ORDER BY layer_order, rule_priority, abs_z DESC
+    ) AS root_rank
+    FROM candidate_pool
+), root AS (
+    SELECT effective_alarm_code AS alarm_code, node, timestamp, metric
+    FROM pinned WHERE root_rank = 1
+)
+SELECT n.*,
+  CASE
+    WHEN n.node = r.node AND n.timestamp = r.timestamp
+      AND n.metric = r.metric AND n.effective_alarm_code = r.alarm_code
+      THEN 'Pinned root cause'
+    WHEN r.alarm_code IN ('FIBER_CUT','OPTICAL_LOS','OPTICAL_RX_LOW')
+      AND n.effective_alarm_code IN ('OPTICAL_LOS','OPTICAL_RX_LOW','LOF',
+        'MS_AIS','BDI_RDI','CRC_HIGH','OSPF_DOWN','IP_LINK_DOWN')
+      AND n.abs_z >= 3 THEN 'Suppressed symptom'
+    WHEN r.alarm_code IN ('AC_MAINS_FAIL','DC_BUS_LOW')
+      AND n.effective_alarm_code IN ('LOW_BATTERY','RRU_DOWN','MW_LOS','LOF',
+        'MS_AIS','BDI_RDI','CRC_HIGH','OSPF_DOWN','IP_LINK_DOWN')
+      AND n.abs_z >= 3 THEN 'Suppressed symptom'
+    WHEN r.alarm_code = 'MW_RAIN_FADE'
+      AND n.effective_alarm_code IN ('MW_RSL_LOW','QAM_DOWNGRADE','CRC_HIGH','CAPACITY_DEGRADED')
+      AND n.abs_z >= 3 THEN 'Suppressed symptom'
+    WHEN r.alarm_code IN ('FE_PA_OUTPUT_LOW','NE_LNPA_GAIN_LOW','MW_ALIGNMENT_ERROR','MW_LOS','MW_RSL_LOW')
+      AND n.effective_alarm_code IN ('MW_RSL_LOW','CRC_HIGH','OSPF_DOWN','IP_LINK_DOWN')
+      AND n.abs_z >= 3 THEN 'Suppressed symptom'
+    WHEN n.abs_z >= 3 THEN 'Correlated evidence'
+    ELSE 'Within baseline'
+  END AS correlation_status
+FROM normalized n LEFT JOIN root r ON TRUE;</code></pre></div>
+      <div class="code-view" id="code-flow"><p class="code-caption">Operational sequence and rule ownership.</p><pre><code>1. INGEST
+   Upload CSV → validate 8 columns → coerce numeric telemetry → reject std ≤ 0
+
+2. NORMALIZE
+   Compute z = (value − baseline_mean) / baseline_std for every row
+   Flag anomaly when absolute z-score ≥ 3.0
+
+3. PIN ROOT CAUSE
+   Candidate must be a recognized physical / access event and anomalous
+   Sort by network layer, explicit rule priority, then absolute z-score
+   Pin one root event; retain all other rows as evidence
+
+4. SUPPRESS SECONDARY ALARMS
+   Apply the selected parent's audited child-code set
+   Fiber cut → LOS / LOF / MS-AIS / BDI-RDI / CRC / OSPF down
+   AC mains fail → low battery / RRU down / dependent link symptoms
+   Microwave impairment → RSL / QAM / CRC / capacity symptoms
+
+5. PRESENT ACTION
+   Update faulted stage, KPI strip, scope, alarm table and field runbook
+   Export a timestamped NOC RCA and contractor PAT acceptance report
+
+Safety boundary: outward facility loopback is blocked on Non-GNE nodes
+because it can interrupt the ECC / DCN management path.</code></pre></div>
+    </div>
+    <div class="modal-foot"><span class="muted">Rule threshold: |Z| ≥ 3.0 · Parent-child suppression is deterministic and auditable</span><button class="btn" data-close="engineModal">Close</button></div>
+  </div>
+</div>
+
+<!-- Printable RCA report -->
+<div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal wide"><div class="modal-head"><h2 id="reportTitle">Printable NOC RCA &amp; Contractor PAT Report</h2><button class="close-btn" data-close="reportModal" aria-label="Close">×</button></div>
+    <div class="modal-body"><div class="report" id="reportContent"></div></div>
+    <div class="modal-foot"><span class="muted">Print-ready executive summary · A4 / Letter friendly</span><div style="display:flex;gap:7px"><button class="btn" data-close="reportModal">Close</button><button class="btn primary" id="printReport">Print / Save PDF</button></div></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const HEADER = 'timestamp,node,layer,alarm_code,metric,value,baseline_mean,baseline_std';
+const PRESETS = {
+  healthy: `${HEADER}
+03:58:00,ACC-01,Access,NONE,DC_BUS_VOLTAGE,-53.6,-53.5,0.8
+03:58:00,MW-HOP-01,Microwave,NONE,MW_RSL,-39,-39,2
+03:58:00,MW-HOP-01,Microwave,NONE,MW_QAM_ORDER,1024,1024,200
+03:58:00,SDH-RING-01,SDH,NONE,SDH_BER,1e-12,1e-10,2e-10
+03:58:00,FO-SPAN-01,Optical,NONE,OPTICAL_RX_POWER,-12,-12,2
+03:58:00,FO-SPAN-01,Optical,NONE,OSNR,24.8,24,1.5
+03:58:00,CORE-PE-01,IP,NONE,OSPF_NEIGHBOR,1,1,0.2
+03:58:00,ACC-01,Access,NONE,IDU_STATUS,1,1,0.2`,
+  fiber: `${HEADER}
+03:58:00,FO-SPAN-01,Optical,FIBER_CUT,FIBER_EVENT,1,0,0.2
+03:58:00,FO-SPAN-01,Optical,OPTICAL_LOS,OPTICAL_LOS,1,0,0.2
+03:58:00,FO-SPAN-01,Optical,OPTICAL_RX_LOW,OPTICAL_RX_POWER,-40,-12,2
+03:58:01,SDH-RING-01,SDH,LOF,LOF,1,0,0.2
+03:58:01,SDH-RING-01,SDH,MS_AIS,MS_AIS,1,0,0.2
+03:58:01,FO-SPAN-01,Optical,BDI_RDI,BDI_RDI,1,0,0.2
+03:58:02,CORE-PE-01,IP,OSPF_DOWN,OSPF_NEIGHBOR,0,1,0.2
+03:58:02,CORE-PE-01,IP,IP_LINK_DOWN,IP_LINK_STATE,0,1,0.2`,
+  rain: `${HEADER}
+03:58:00,MW-HOP-01,Microwave,MW_RAIN_FADE,RAIN_ATTENUATION,18,0,3
+03:58:00,MW-HOP-01,Microwave,MW_RSL_LOW,MW_RSL,-68,-39,3
+03:58:00,MW-HOP-01,Microwave,NONE,ATPC_TX_POWER,27,18,3
+03:58:00,MW-HOP-01,Microwave,QAM_DOWNGRADE,MW_QAM_ORDER,4,1024,200
+03:58:01,MW-HOP-01,Microwave,CRC_HIGH,CRC_ERRORS,1,0,0.2
+03:58:01,MW-HOP-01,Microwave,BN_ACTIVE,BANDWIDTH_NOTIFICATION,1,0,0.2
+03:58:02,CORE-PE-01,IP,NONE,OSPF_PATH_SHIFT,1,0,0.2
+03:58:02,FO-SPAN-01,Optical,NONE,OPTICAL_RX_POWER,-12,-12,2`,
+  oneway: `${HEADER}
+03:58:00,MW-HOP-01,Microwave,FE_PA_OUTPUT_LOW,FE_PA_OUTPUT,-10,20,2
+03:58:00,MW-HOP-01,Microwave,MW_RSL_LOW,MW_RSL_NE,-72,-40,3
+03:58:00,MW-HOP-01,Microwave,NONE,MW_RSL_FE,-40,-40,3
+03:58:00,MW-HOP-01,Microwave,NONE,NE_LNPA_GAIN,31,32,2
+03:58:01,MW-HOP-01,Microwave,CRC_HIGH,CRC_ERRORS,1,0,0.2
+03:58:01,CORE-PE-01,IP,NONE,OSPF_NEIGHBOR,1,1,0.2
+03:58:02,ACC-01,Access,NONE,DC_BUS_VOLTAGE,-53.6,-53.5,0.8`,
+  sidelobe: `${HEADER}
+03:58:00,MW-HOP-01,Microwave,MW_ALIGNMENT_ERROR,AZIMUTH_ERROR_DEG,3.5,0,0.5
+03:58:00,MW-HOP-01,Microwave,MW_RSL_LOW,MW_RSL,-70,-39,3
+03:58:00,MW-HOP-01,Microwave,NONE,MW_QAM_ORDER,64,1024,200
+03:58:00,MW-HOP-01,Microwave,NONE,ATPC_TX_POWER,28,18,3
+03:58:01,MW-HOP-01,Microwave,CRC_HIGH,CRC_ERRORS,1,0,0.2
+03:58:02,FO-SPAN-01,Optical,NONE,OPTICAL_RX_POWER,-12,-12,2`,
+  power: `${HEADER}
+03:58:00,ACC-01,Access,AC_MAINS_FAIL,AC_INPUT_STATE,1,0,0.2
+03:58:00,ACC-01,Access,NONE,DC_BUS_VOLTAGE,-45.8,-53.6,1
+03:57:58,ACC-01,Access,LOW_BATTERY,BATTERY_DISCHARGE_STATE,1,0,0.2
+03:58:00,ACC-01,Access,LLVD_OPEN,LLVD_STATE,1,0,0.2
+03:58:01,ACC-01,Access,RRU_DOWN,RRU_STATUS,0,1,0.2
+03:58:01,ACC-01,Access,NONE,BLVD_STATE,0,0,0.2
+03:58:01,ACC-01,Access,NONE,IDU_STATUS,1,1,0.2
+03:58:02,FO-SPAN-01,Optical,NONE,OPTICAL_RX_POWER,-12,-12,2
+03:58:02,CORE-PE-01,IP,NONE,OSPF_NEIGHBOR,1,1,0.2`,
+  mismatch: `${HEADER}
+03:58:00,ACC-01,Access,NONE,DC_BUS_VOLTAGE,-53.6,-53.5,0.8
+03:58:00,FO-SPAN-01,Optical,NONE,OPTICAL_RX_POWER,-12,-12,2
+03:58:00,MW-HOP-01,Microwave,MW_LOS,MW_LINK_STATE,1,0,0.2
+03:58:00,MW-HOP-01,Microwave,MW_RSL_LOW,MW_RSL,-90,-39,3
+03:58:01,CORE-PE-01,IP,OSPF_DOWN,OSPF_NEIGHBOR,0,1,0.2
+03:58:01,SDH-RING-01,SDH,NONE,SDH_BER,1e-12,1e-10,2e-10
+03:58:02,ACC-01,Access,NONE,IDU_STATUS,1,1,0.2`
+};
+const PRESET_NAMES = {custom:'Custom / Uploaded CSV',healthy:'Healthy Network',fiber:'Fiber Cut (34 km)',rain:'Heavy Rain on Microwave',oneway:'One-Way Low RSL (Hardware Fault)',sidelobe:'Dish Side-Lobe Misalignment',power:'Site Power Outage (-48V Battery)',mismatch:'Normal Power / Link Down (Trace Mismatch)'};
+const LAYER_ORDER = {Access:1,Microwave:2,SDH:3,Optical:4,IP:5};
+const ROOT_RULES = {
+  AC_MAINS_FAIL:{stage:1,priority:1,title:'AC mains failure at the access site',description:'The rectifier lost its AC source and the −48V battery bus rose to −45.8V. LLVD has shed the mobile radio load while BLVD remains closed, keeping the transmission IDU powered.',children:['LOW_BATTERY','RRU_DOWN','MW_LOS','LOF','MS_AIS','BDI_RDI','CRC_HIGH','OSPF_DOWN','IP_LINK_DOWN'],action:['Confirm AC mains failure and inspect the rectifier input / site generator.', 'Verify battery string voltage and LLVD operation; confirm BLVD remains closed and IDU stays powered.', 'Restore AC, recharge batteries and verify DC bus returns to the −48V operating range.']},
+  DC_BUS_LOW:{stage:1,priority:2,title:'−48V DC bus voltage is outside its baseline',description:'The measured DC bus voltage has moved outside the configured battery operating baseline. Check rectifier input, battery discharge and the LLVD / BLVD thresholds before deciding whether the site is at risk of transmission shutdown.',children:['LOW_BATTERY','RRU_DOWN','MW_LOS','OSPF_DOWN'],action:['Check AC input, rectifier output and battery string voltage at the site.', 'Confirm LLVD and BLVD states against their configured thresholds; protect the transmission IDU supply.', 'Restore the DC bus to the normal operating range and verify alarms clear in the correct order.']},
+  FIBER_CUT:{stage:4,priority:1,title:'Physical fiber cut on the 80 km DWDM span',description:'The optical receive power collapsed to −40 dBm and the fiber-cut event is the earliest physical cause. LOS / LOF, MS-AIS, BDI/RDI and IP adjacency alarms are dependent symptoms; the 1+1 OLP should carry traffic on standby.',children:['OPTICAL_LOS','OPTICAL_RX_LOW','LOF','MS_AIS','BDI_RDI','CRC_HIGH','OSPF_DOWN','IP_LINK_DOWN'],action:['Check both OLP ports and confirm traffic is carried by the standby fiber; record the protection switch time.', 'Dispatch the fiber team to OTDR from both ends and localize the event around 34 km; inspect route / civil works.', 'Splice and clean the fiber, verify each fusion splice is below 0.1 dB, then restore primary and monitor 24-hour ES/SES/UAS.']},
+  MW_RAIN_FADE:{stage:2,priority:1,title:'Heavy rain attenuation on the microwave hop',description:'Rain attenuation increased by 18 dB and the receive level fell to −68 dBm. ATPC increased transmit power and ACM reduced modulation to preserve availability; bandwidth notification protects Layer 3 from overload.',children:['MW_RSL_LOW','QAM_DOWNGRADE','CRC_HIGH','CAPACITY_DEGRADED'],action:['Compare near-end and far-end RSL, rain rate and ATPC transmit-power headroom.', 'Confirm ACM has selected a stable modulation and bandwidth notification reached the Layer-3 router.', 'Inspect radomes, connectors, antenna alignment and link margin after the rain cell passes.']},
+  FE_PA_OUTPUT_LOW:{stage:2,priority:1,title:'Far-end ODU power amplifier output is low',description:'The far-end PA output is −10 dBm against a 20 dBm baseline while far-end RSL remains healthy and near-end RSL is −72 dBm. This asymmetric receive fault points to the far-end PA path; verify the near-end LNPA as the alternative.',children:['MW_RSL_LOW','CRC_HIGH','OSPF_DOWN'],action:['Compare both-end RSL and transmit-power telemetry; the healthy FE receive level rules out a general path loss.', 'Check far-end PA supply, RF output path, waveguide / connector condition and ODU alarm history.', 'If PA output is normal, test the near-end LNPA gain and receiver path; replace only after confirming the faulty unit.']},
+  NE_LNPA_GAIN_LOW:{stage:2,priority:1,title:'Near-end ODU low-noise amplifier gain is low',description:'The near-end receiver gain is below baseline while the far-end receive level remains healthy. This pattern isolates the near-end LNPA / receive chain rather than a reciprocal path-alignment issue.',children:['MW_RSL_LOW','CRC_HIGH','OSPF_DOWN'],action:['Confirm the one-way RSL asymmetry from both ends and compare receive levels with the commissioning baseline.', 'Inspect the near-end LNPA, ODU power feed, RF connector and water ingress.', 'Run a controlled receive-chain test and verify RSL / BER after repair.']},
+  MW_ALIGNMENT_ERROR:{stage:2,priority:1,title:'Microwave dish is locked onto a side-lobe',description:'Azimuth error is 3.5° and RSL is −70 dBm instead of the −39 dBm target. The antenna is receiving a side-lobe rather than the main-lobe peak; this is an alignment fault, not a fiber fault.',children:['MW_RSL_LOW','CRC_HIGH','OSPF_DOWN'],action:['Lock ATPC to fixed transmit power and disable ACM temporarily so the received level is a stable alignment reference.', 'Sweep azimuth and elevation slowly through the true main-lobe peak; do not stop at a side-lobe.', 'Re-enable ACM / ATPC, record final RSL and verify XPD, BER and fade margin.']},
+  MW_LOS:{stage:2,priority:1,title:'Microwave link down while site power and optical trace are normal',description:'The microwave link-state alarm and low RSL are present, but the −48V bus, IDU status and optical receive power remain normal. The trace mismatch rules out a site power or DWDM fiber cut as the primary cause.',children:['OSPF_DOWN','IP_LINK_DOWN','CRC_HIGH'],action:['Do not dispatch the fiber team based on the downstream OSPF alarm alone; optical power is within baseline.', 'Check both ODU / RAU units, IF cable, DC feed, local alarms and both-end RSL.', 'Use a safe inward terminal loopback first, then isolate baseband / IF / RF sections under an approved maintenance window.']},
+  OPTICAL_LOS:{stage:4,priority:2,title:'Optical receive loss on the DWDM span',description:'The receiver reports optical LOS and the receive power is outside its baseline. Correlate OTDR events and OLP state before treating downstream SDH / IP alarms as independent faults.',children:['LOF','MS_AIS','BDI_RDI','CRC_HIGH','OSPF_DOWN'],action:['Verify optical power at both ends and check the OLP working / standby state.', 'Run OTDR with a launch fiber to avoid the near-end dead zone; inspect connectors and splice events.', 'Restore the optical path and confirm SDH framing and IP adjacency recover.']},
+  OPTICAL_RX_LOW:{stage:4,priority:3,title:'DWDM receive power is below baseline',description:'Optical receive power has dropped well outside the configured baseline. Inspect span loss, connector reflectance, bends and amplifier output before accepting the link.',children:['LOF','MS_AIS','BDI_RDI','CRC_HIGH','OSPF_DOWN'],action:['Measure receive power and OSNR at the line interface.', 'Inspect patching, connector cleanliness, bend radius and EDFA gain / alarms.', 'Run OTDR and verify the repaired span against the link budget.']},
+  MW_RSL_LOW:{stage:2,priority:5,title:'Microwave receive level is below baseline',description:'The measured RSL is below the configured baseline. Compare both ends and inspect rain fade, antenna alignment and ODU transmit / receive hardware.',children:['CRC_HIGH','OSPF_DOWN'],action:['Compare near-end and far-end RSL, modulation and transmit power.', 'Check alignment, rain attenuation, ODU alarms and feeder / connector condition.', 'Verify fade margin and BER after corrective action.']}
+};
+const STAGE_INFO = {
+  1:{name:'Stage 1 · Access Site & Power',copy:'Tower, parabolic dish, ODU (PA/LNPA), IF coax, IDU, −48V rectifier and battery plant. LLVD sheds mobile load at −46V; BLVD protects transmission at −43.2V.',vendor:'Ericsson: MINI-LINK RAU / MMU / NPU · Huawei: RTN'},
+  2:{name:'Stage 2 · Microwave Link',copy:'Point-to-point radio hop with 18 GHz and 80 GHz SDB carriers, 60% Fresnel clearance, ATPC / ACM, XPIC and two-way RSL measurements.',vendor:'Ericsson: MINI-LINK RAU / MMU · Huawei: RTN ODU / IDU'},
+  3:{name:'Stage 3 · SDH Ring',copy:'STM-16 / EoSDH aggregation using GFP, VCAT and LCAS. Working and standby ring paths provide sub-50 ms SNCP / MSP protection.',vendor:'Ericsson: MINI-LINK NPU / LTU · Huawei: OSN / SDH NE'},
+  4:{name:'Stage 4 · DWDM Fiber',copy:'80 km G.652 / G.655 optical span with 1550 nm C-Band channels, ROADM / WSS, EDFA, 100G coherent DSP and 1+1 optical line protection.',vendor:'Huawei: OSN Transponder / Muxponder / WSS · OTN line cards'},
+  5:{name:'Stage 5 · IP/MPLS Core & NMS',copy:'MPLS PE / LSR forwarding, OSPF Area 0, LACP / PLA, SyncE / PTP timing and DCN management through GNE / Non-GNE nodes.',vendor:'Huawei: NE40E · Ericsson: Router / NMS management plane'}
+};
+let rawCsv = PRESETS.healthy;
+let currentPreset = 'healthy';
+let currentResult = null;
+let selectedStage = 1;
+let currentTab = 'scope';
+let scopeMode = 'mw';
+let loopApplied = false;
+let toastTimer = null;
+
+function parseCSV(text){
+  const rows=[];let row=[],field='',quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++;}else if(c==='"'){quoted=false;}else{field+=c;}}
+    else if(c==='"'){quoted=true;}
+    else if(c===','){row.push(field);field='';}
+    else if(c==='\n'){row.push(field);if(row.some(v=>v.trim()!==''))rows.push(row);row=[];field='';}
+    else if(c!=='\r'){field+=c;}
+  }
+  row.push(field);if(row.some(v=>v.trim()!==''))rows.push(row);
+  if(quoted)throw new Error('CSV contains an unclosed quoted field.');
+  if(rows.length<2)throw new Error('CSV must contain a header and at least one telemetry row.');
+  const headers=rows.shift().map(h=>h.replace(/^\uFEFF/,'').trim().toLowerCase());
+  const required=['timestamp','node','layer','alarm_code','metric','value','baseline_mean','baseline_std'];
+  const missing=required.filter(h=>!headers.includes(h));
+  if(missing.length)throw new Error('Missing required columns: '+missing.join(', '));
+  const indexes=Object.fromEntries(required.map(h=>[h,headers.indexOf(h)]));
+  return rows.map((cells,i)=>{
+    const get=k=>(cells[indexes[k]]??'').trim();
+    const value=Number(get('value')),mean=Number(get('baseline_mean')),std=Number(get('baseline_std'));
+    if(!get('node')||!get('layer')||!get('metric')||!get('alarm_code'))throw new Error(`Row ${i+2}: node, layer, metric and alarm_code are required.`);
+    if(!Number.isFinite(value)||!Number.isFinite(mean)||!Number.isFinite(std))throw new Error(`Row ${i+2}: value, baseline_mean and baseline_std must be numeric.`);
+    if(std<=0)throw new Error(`Row ${i+2}: baseline_std must be greater than zero.`);
+    const code=get('alarm_code').toUpperCase();
+    return {timestamp:get('timestamp')||'—',node:get('node'),layer:get('layer'),code,metric:get('metric'),value,mean,std,z:(value-mean)/std,stage:LAYER_ORDER[get('layer')]||99,isAnomaly:Math.abs((value-mean)/std)>=3,status:'Within baseline',rawIndex:i};
+  });
+}
+function inferAlarmCode(row){
+  if(row.code!=='NONE'||!row.isAnomaly)return row.code;
+  const m=row.metric;const low=row.z<=-3;const high=row.z>=3;
+  if(['MW_RSL','MW_RSL_NE','MW_RSL_FE'].includes(m)&&low)return 'MW_RSL_LOW';
+  if(m==='OPTICAL_RX_POWER'&&low)return 'OPTICAL_RX_LOW';
+  if(m==='FIBER_EVENT'&&high)return 'FIBER_CUT';
+  if(m==='AC_INPUT_STATE'&&high)return 'AC_MAINS_FAIL';
+  if(m==='DC_BUS_VOLTAGE'&&high)return 'DC_BUS_LOW';
+  if(m==='FE_PA_OUTPUT'&&low)return 'FE_PA_OUTPUT_LOW';
+  if(m==='NE_LNPA_GAIN'&&low)return 'NE_LNPA_GAIN_LOW';
+  if(m==='AZIMUTH_ERROR_DEG'&&high)return 'MW_ALIGNMENT_ERROR';
+  if(m==='RAIN_ATTENUATION'&&high)return 'MW_RAIN_FADE';
+  if(m==='MW_LINK_STATE'&&high)return 'MW_LOS';
+  if(m==='MW_QAM_ORDER'&&low)return 'QAM_DOWNGRADE';
+  if(m==='OSPF_NEIGHBOR'&&low)return 'OSPF_DOWN';
+  if(m==='RRU_STATUS'&&low)return 'RRU_DOWN';
+  if(m==='LLVD_STATE'&&high)return 'LLVD_OPEN';
+  if(m==='BLVD_STATE'&&high)return 'BLVD_OPEN';
+  if(m==='IDU_STATUS'&&low)return 'IDU_DOWN';
+  if(m==='BATTERY_DISCHARGE_STATE'&&high)return 'LOW_BATTERY';
+  return 'NONE';
+}
+function correlate(rows){
+  rows.forEach(r=>{r.sourceCode=r.code;r.code=inferAlarmCode(r);});
+  const candidates=rows.filter(r=>r.isAnomaly&&ROOT_RULES[r.code]);
+  candidates.sort((a,b)=>a.stage-b.stage||(ROOT_RULES[a.code].priority-ROOT_RULES[b.code].priority)||Math.abs(b.z)-Math.abs(a.z));
+  let root=candidates[0]||null;
+  if(!root){
+    const fallback=rows.filter(r=>r.isAnomaly&&r.code!=='NONE').sort((a,b)=>a.stage-b.stage||Math.abs(b.z)-Math.abs(a.z));
+    if(fallback.length)root=fallback[0];
+  }
+  const rootRule=root?ROOT_RULES[root.code]:null;
+  rows.forEach(r=>{
+    if(root&&r===root){r.status='Pinned Root Cause';return;}
+    if(rootRule&&rootRule.children.includes(r.code)&&r.isAnomaly){r.status='Suppressed Symptom';return;}
+    if(root&&rootRule&&r.isAnomaly&&r.stage>root.stage&&['OSPF_DOWN','IP_LINK_DOWN','CRC_HIGH','LOF','MS_AIS','BDI_RDI'].includes(r.code)){r.status='Suppressed Symptom';return;}
+    r.status=r.isAnomaly?'Correlated Evidence':'Within Baseline';
+  });
+  const alarms=rows.filter(r=>r.code!=='NONE'&&r.isAnomaly).length;
+  const suppressed=rows.filter(r=>r.status==='Suppressed Symptom').length;
+  const maxZ=Math.max(0,...rows.map(r=>Math.abs(r.z)));
+  return {rows,root,rootCode:root?.code||null,rootRule,alarms,suppressed,maxZ,rootCount:root?1:0};
+}
+function metric(result,names){if(!result)return null;const row=result.rows.find(r=>names.includes(r.metric));return row?row.value:null;}
+function fmt(value,digits=1){if(value===null||value===undefined||!Number.isFinite(value))return '—';return Number(value).toFixed(digits).replace('-', '−');}
+function fmtDbm(value){return value===null?'—':`${fmt(value,1)} dBm`;}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showToast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800);}
+function setModal(id,open){document.getElementById(id).classList.toggle('open',open);}
+function runEngine(csv,source='local'){try{const rows=parseCSV(csv);const result=correlate(rows);rawCsv=csv;currentResult=result;const code=result.rootCode||'';scopeMode=['FIBER_CUT','OPTICAL_LOS','OPTICAL_RX_LOW'].includes(code)?'otdr':result.root&&['AC_MAINS_FAIL'].includes(code)?'kpi':result.root&&ROOT_RULES[code]?.stage===2?'mw':code?'kpi':'mw';updateApplication(result);document.getElementById('rawEditor').value=rawCsv;document.getElementById('editValidation').textContent=`Valid CSV · ${rows.length} telemetry rows · ${result.alarms} active alarm rows`;if(source==='edited')setModal('editModal',false);showToast(`Correlation complete · ${rows.length} rows analysed · ${result.root?result.rootCode:'no root cause'}`);return true;}catch(error){showToast(error.message);document.getElementById('editValidation').textContent=error.message;return false;}}
+function statusClass(status){if(status==='Pinned Root Cause')return 'root';if(status==='Suppressed Symptom')return 'suppressed';if(status==='Correlated Evidence')return 'evidence';return 'normal';}
+function renderTable(result){const tbody=document.getElementById('alarmRows');const filter=document.getElementById('tableFilter').value;const query=document.getElementById('tableSearch').value.trim().toLowerCase();const hide=document.getElementById('hideSecondary').checked;let rows=result.rows.filter(r=>{
+  if(hide&&r.status==='Suppressed Symptom')return false;
+  if(filter==='active'&&r.status==='Within Baseline')return false;
+  if(filter==='suppressed'&&r.status!=='Suppressed Symptom')return false;
+  if(filter==='kpi'&&r.sourceCode!=='NONE')return false;
+  if(query&&!`${r.timestamp} ${r.node} ${r.layer} ${r.code} ${r.metric} ${r.status}`.toLowerCase().includes(query))return false;
+  return true;
+});
+  tbody.innerHTML=rows.map(r=>`<tr class="${r.status==='Pinned Root Cause'?'root-row':r.status==='Suppressed Symptom'?'suppressed-row':''}"><td class="mono">${escapeHTML(r.timestamp)}</td><td>${escapeHTML(r.node)}</td><td>${escapeHTML(r.layer)}</td><td><span class="mono">${escapeHTML(r.code)}</span><span class="muted"> · ${escapeHTML(r.metric)}</span></td><td class="mono">${fmt(r.value,3)}</td><td class="mono" style="color:${Math.abs(r.z)>=3?'#FDA4AF':'#9CB0C7'}">${r.z>=0?'+':''}${r.z.toFixed(2)}</td><td><span class="status-pill ${statusClass(r.status)}">${escapeHTML(r.status)}</span></td></tr>`).join('');
+  document.getElementById('tableEmpty').classList.toggle('hidden',rows.length!==0);
+  document.getElementById('alarmCount').textContent=`${result.rows.length} rows`;
+  document.getElementById('tableSummary').textContent=`${result.alarms} raw active alarms · ${result.suppressed} suppressed symptoms · ${result.rootCount} pinned root cause`;
+  document.getElementById('tableFootRight').textContent=`${rows.length} / ${result.rows.length} SHOWN`;
+}
+function setKpi(id,value,kind=''){const el=document.getElementById(id);el.textContent=value;el.classList.remove('good','warn','bad');if(kind)el.classList.add(kind);}
+function updateApplication(result){
+  const rsl=metric(result,['MW_RSL','MW_RSL_NE','MW_RSL_FE']);const optical=metric(result,['OPTICAL_RX_POWER']);const voltage=metric(result,['DC_BUS_VOLTAGE']);
+  setKpi('kpiRsl',fmtDbm(rsl),rsl!==null&&rsl<-65?'bad':rsl!==null&&rsl<-55?'warn':'good');
+  setKpi('kpiOptical',fmtDbm(optical),optical!==null&&optical<-25?'bad':'good');
+  setKpi('kpiVoltage',voltage===null?'—':`${fmt(voltage,1)} V`,voltage!==null&&voltage>-46?'warn':'good');
+  setKpi('kpiZ',result.maxZ.toFixed(2),result.maxZ>=6?'bad':result.maxZ>=3?'warn':'good');
+  setKpi('kpiRoot',result.root?`Stage ${ROOT_RULES[result.root.code]?.stage||result.root.stage}`:'Healthy',result.root?'bad':'good');
+  document.getElementById('networkDot').style.background=result.root?'var(--rose)':'var(--green)';
+  document.getElementById('networkDot').style.boxShadow=result.root?'0 0 0 4px rgba(244,63,94,.12)':'0 0 0 4px rgba(16,185,129,.1)';
+  updateSvg(result);renderTable(result);renderRca(result);renderScope(result);
+  if(result.root&&ROOT_RULES[result.root.code])selectedStage=ROOT_RULES[result.root.code].stage;
+  updateStageSelection();
+}
+function updateStageSelection(){document.querySelectorAll('.network-svg .stage').forEach(g=>{const stage=Number(g.dataset.stage);g.classList.toggle('is-selected',stage===selectedStage);g.classList.toggle('is-fault',!!currentResult?.root&&stage===(ROOT_RULES[currentResult.rootCode]?.stage||currentResult.root.stage));});const info=STAGE_INFO[selectedStage];document.getElementById('ribbonStage').textContent=info.name;document.getElementById('ribbonCopy').textContent=info.copy;document.getElementById('ribbonVendor').textContent=info.vendor;}
+function toggleSvg(id,on){document.getElementById(id)?.classList.toggle('visible',!!on);}
+function updateSvg(result){
+  const root=result.root;const code=result.rootCode||'';const voltage=metric(result,['DC_BUS_VOLTAGE']);const v=voltage===null?-53.6:voltage;
+  document.getElementById('power-voltage').textContent=`${fmt(v,1)} V`;
+  const width=Math.max(2,Math.min(62,(((-42)-v)/16)*62));document.getElementById('voltage-fill').setAttribute('width',width.toFixed(1));document.getElementById('voltage-fill').setAttribute('fill',v>-46?'#F59E0B':'#10B981');
+  const llvdOpen=v>-46;const blvdOpen=v>-43.2;
+  document.getElementById('llvd-light').setAttribute('fill',llvdOpen?'#F43F5E':'#10B981');document.getElementById('blvd-light').setAttribute('fill',blvdOpen?'#F43F5E':'#10B981');document.getElementById('llvd-arm').setAttribute('transform',llvdOpen?'rotate(38 15.5 8)':'');document.getElementById('blvd-arm').setAttribute('transform',blvdOpen?'rotate(38 15.5 8)':'');
+  toggleSvg('rainOverlay',code==='MW_RAIN_FADE');toggleSvg('fiberCutMarker',code==='FIBER_CUT');toggleSvg('alarmFlow',code==='FIBER_CUT'||code==='OPTICAL_LOS');toggleSvg('fiberAlarmBadge',code==='FIBER_CUT'||code==='OPTICAL_LOS');toggleSvg('powerAlarmBadge',code==='AC_MAINS_FAIL');toggleSvg('linkDownBadge',code==='MW_LOS');toggleSvg('sideLobeHighlight',code==='MW_ALIGNMENT_ERROR');toggleSvg('hardwareSuspect',code==='FE_PA_OUTPUT_LOW'||code==='NE_LNPA_GAIN_LOW');toggleSvg('asymDiagnostic',code==='FE_PA_OUTPUT_LOW'||code==='NE_LNPA_GAIN_LOW');
+  const mwNote=document.getElementById('mwScenarioNote');if(mwNote){mwNote.textContent=code==='MW_RAIN_FADE'?'VIP OSPF traffic shifted to 18 GHz · BN sent to Layer 3':code==='FE_PA_OUTPUT_LOW'||code==='NE_LNPA_GAIN_LOW'?'One-way RSL: test PA output and LNPA receive gain':code==='MW_ALIGNMENT_ERROR'?'Main-lobe peak required · dish offset 3.5°':'Traffic path: protected microwave transport';mwNote.setAttribute('fill',code==='MW_RAIN_FADE'?'#8DDCFF':'#91A3BA');}
+  const opticalText=document.getElementById('opticalStateText');opticalText.textContent=(code==='FIBER_CUT'||code==='OPTICAL_LOS')?'':'Primary + standby paths healthy';opticalText.setAttribute('fill',(code==='FIBER_CUT'||code==='OPTICAL_LOS')?'#F5C36A':'#8EDDBF');
+  const dish=document.getElementById('nearMicrowaveDish');dish.setAttribute('transform',code==='MW_ALIGNMENT_ERROR'?'translate(382 145) rotate(3.5)':'translate(382 145)');
+  document.getElementById('scopeLiveLabel').textContent=`AUTO · ${result.rows.length} TELEMETRY ROWS`;
+}
+function renderRca(result){const root=result.root;const rule=root?(ROOT_RULES[result.rootCode]||null):null;
+  document.getElementById('rootTitle').textContent=rule?rule.title:root?`${root.layer} anomaly · ${root.metric}`:'No active root cause';
+  document.getElementById('rootDescription').textContent=rule?rule.description:root?'Anomalous telemetry was found, but no matching physical parent rule exists. Treat this as an investigation lead, not a confirmed root cause.':'All monitored KPIs are within their configured baseline ranges.';
+  document.getElementById('rootEvidence').textContent=root?`${result.rootCode} · Z ${root.z>=0?'+':''}${root.z.toFixed(2)} · ${root.node}`:'No |Z| ≥ 3 events';
+  document.getElementById('compressionTitle').textContent=`${result.alarms} alarms → ${result.rootCount} root cause${result.rootCount===1?'':'s'}`;
+  document.getElementById('compressionDescription').textContent=result.root?`${result.suppressed} secondary symptoms were grouped under the pinned physical event. ${result.rows.length} telemetry rows were evaluated.`:'No correlated alarm storm is present. The engine is monitoring the configured KPI baselines.';
+  document.getElementById('suppressedCount').textContent=String(result.suppressed);
+  const actions=rule?rule.action:['Confirm source timestamps and baseline definitions.','Review the largest absolute Z-score and compare it with the network event history.','Validate the physical layer before clearing downstream alarms.'];
+  document.getElementById('runbook').innerHTML=actions.map((a,i)=>`<div class="runbook-item"><b>${i+1}</b><span>${escapeHTML(a)}</span></div>`).join('');
+}
+function renderScope(result){if(scopeMode==='otdr')renderOtdr(result);else if(scopeMode==='kpi')renderKpiTrend(result);else renderMicrowave(result);document.querySelectorAll('.scope-mode').forEach(b=>b.classList.toggle('active',b.dataset.scope===scopeMode));}
+function renderOtdr(result){
+  const cut=!!result.root&&['FIBER_CUT','OPTICAL_LOS','OPTICAL_RX_LOW'].includes(result.root.code);const rx=metric(result,['OPTICAL_RX_POWER']);
+  const x=d=>58+d/80*500;let points=[];
+  for(let d=0;d<=80;d+=1){let y=62+d*.58+Math.sin(d*.65)*1.2;if(d>=18)y+=1.5;if(cut&&d>=34.2)y=203+Math.min(12,(d-34.2)*.18);points.push(`${d===0?'M':'L'}${x(d).toFixed(1)} ${y.toFixed(1)}`);}
+  const path=points.join(' ');const spliceX=x(18),cutX=x(34.2);
+  document.getElementById('scopeCanvas').innerHTML=`<svg class="scope-svg" viewBox="0 0 640 232" role="img" aria-label="OTDR distance versus optical return trace"><defs><pattern id="scopeGrid" width="40" height="28" patternUnits="userSpaceOnUse"><path d="M40 0H0V28" fill="none" stroke="#26384E" stroke-width=".7"/></pattern></defs><rect width="640" height="232" fill="#080E18"/><rect x="48" y="24" width="548" height="170" fill="url(#scopeGrid)"/><path d="M48 194H596M48 24V194" stroke="#63758D" stroke-width="1"/><path d="M48 62H596M48 106H596M48 150H596" stroke="#31445D" stroke-dasharray="3 5"/><path d="${path}" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round" filter="url(#softGlow)"/><rect x="48" y="24" width="31" height="170" fill="#38BDF8" opacity=".08"/><path d="M${spliceX} 24V194" stroke="#F59E0B" stroke-dasharray="4 4"/><circle cx="${spliceX}" cy="${(62+18*.58+1.5).toFixed(1)}" r="4" fill="#F59E0B"/><text x="${spliceX+7}" y="48" font-size="10" fill="#F5C36A">18 km · 0.06 dB (&lt; 0.1 dB spec)</text>${cut?`<path d="M${cutX} 24V194" stroke="#F43F5E" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M${cutX-4} 203L${cutX} 55L${cutX+4} 203" fill="none" stroke="#F43F5E" stroke-width="2.2"/><circle cx="${cutX}" cy="203" r="5" fill="#F43F5E"/><text x="${cutX+7}" y="182" font-size="10" fill="#FDA4AF">34.2 km · reflective cut</text><rect x="${cutX+13}" y="31" width="124" height="22" rx="5" fill="#431A25" stroke="#F43F5E"/><text x="${cutX+75}" y="46" text-anchor="middle" font-size="10" fill="#FDA4AF">EVENT DEAD ZONE</text>`:''}<text x="50" y="15" font-size="10" fill="#94A6BD">RETURN LEVEL (dB)</text><text x="550" y="219" font-size="10" fill="#94A6BD">DISTANCE (km)</text><text x="48" y="210" font-size="10" fill="#8496AD">0</text><text x="170" y="210" font-size="10" fill="#8496AD">20</text><text x="295" y="210" font-size="10" fill="#8496AD">40</text><text x="420" y="210" font-size="10" fill="#8496AD">60</text><text x="580" y="210" font-size="10" fill="#8496AD">80</text><text x="89" y="181" font-size="10" fill="#8DDCFF">Launch fiber · dead-zone bypass</text><text x="482" y="38" font-size="10" fill="#A78BFA">1550 nm</text></svg>`;
+  document.getElementById('scopeCaptionLeft').textContent=`OTDR 1550 nm · Rx ${fmtDbm(rx)} · launch fiber bypasses near-end dead zone`;
+  document.getElementById('scopeCaptionRight').textContent=cut?'CUT EVENT @ 34.2 km':'SPLICE LOSS 0.06 dB';
+}
+function renderMicrowave(result){
+  const rsl=metric(result,['MW_RSL','MW_RSL_NE','MW_RSL_FE']);const actual=rsl===null?-39:rsl;const qam=metric(result,['MW_QAM_ORDER']);const qamValue=qam===null?1024:qam;const isQpsk=qamValue<=4;const markerX=65+Math.max(0,Math.min(1,(actual+80)/60))*300;
+  let dots='';const n=isQpsk?2:32;for(let yi=0;yi<n;yi++)for(let xi=0;xi<n;xi++){const step=112/(n-1||1);const noise=Math.max(0,(-39-actual)/32)*2.2;const jitter=noise?Math.sin((xi+2)*(yi+3))*noise:0;const cx=470+xi*step-56+jitter;const cy=116+yi*step-56+Math.cos((xi+4)*(yi+1))*noise;dots+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${n===2?4:1.25}" fill="${noise>1?'#F59E0B':'#38BDF8'}" opacity="${n===2?.95:.75}"/>`;}
+  document.getElementById('scopeCanvas').innerHTML=`<svg class="scope-svg" viewBox="0 0 640 232" role="img" aria-label="Microwave receive level and QAM constellation"><defs><pattern id="mwGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#26384E" stroke-width=".65"/></pattern></defs><rect width="640" height="232" fill="#080E18"/><rect x="20" y="25" width="365" height="174" rx="7" fill="url(#mwGrid)" stroke="#26384E"/><text x="34" y="45" font-size="11" fill="#B9C9DC">MICROWAVE RECEIVE LEVEL</text><path d="M65 82H350M65 122H350M65 162H350" stroke="#31445D" stroke-dasharray="3 5"/><rect x="65" y="91" width="300" height="18" rx="5" fill="#17283A"/><rect x="65" y="91" width="${Math.max(0,Math.min(300,markerX-65))}" height="18" rx="5" fill="${actual<-65?'#F43F5E':actual<-55?'#F59E0B':'#10B981'}" opacity=".72"/><path d="M${markerX} 72V132" stroke="#F1F5F9" stroke-width="2"/><path d="M65 86V115M140 86V115M215 86V115M290 86V115M365 86V115" stroke="#8295AD"/><text x="65" y="145" font-size="10" fill="#91A3BA">−80</text><text x="205" y="145" font-size="10" fill="#91A3BA">−52</text><text x="344" y="145" font-size="10" fill="#91A3BA">−20 dBm</text><text x="65" y="173" font-size="11" fill="#DCE8F6">RSL <tspan fill="${actual<-65?'#FDA4AF':'#8DDCBE'}">${fmt(actual,1)} dBm</tspan></text><text x="65" y="190" font-size="10" fill="#91A3BA">Overload −18 dBm · Sensitivity −74 dBm</text><rect x="408" y="25" width="208" height="174" rx="7" fill="#0A111C" stroke="#26384E"/><text x="420" y="45" font-size="11" fill="#B9C9DC">QAM CONSTELLATION</text><path d="M470 57V175M414 116H602" stroke="#51657D" stroke-width="1"/><path d="M470 57H602M414 116H602" stroke="#26384E" stroke-dasharray="3 5"/>${dots}<text x="420" y="190" font-size="10" fill="#91A3BA">${isQpsk?'QPSK · robust low-rate mode':`${qamValue}QAM · high-capacity mode`}</text></svg>`;
+  const fade=actual===-39?35:Math.max(0,actual-(-74));document.getElementById('scopeCaptionLeft').textContent='RSL measured at near end · overload −18 dBm · sensitivity −74 dBm';document.getElementById('scopeCaptionRight').textContent=`FADE MARGIN ${fmt(fade,0)} dB`;
+}
+function renderKpiTrend(result){const values=result.rows.filter(r=>r.isAnomaly||r.code==='NONE').map(r=>r.z);const max=Math.max(3,...values.map(v=>Math.abs(v)));const points=[];for(let i=0;i<15;i++){const base=values.length?values[i%values.length]:0.4;const z=base+(i%3-1)*.18;const x=55+i*36;const y=164-(z/max)*112;points.push({x,y,z});}const path=points.map((p,i)=>`${i?'L':'M'}${p.x} ${p.y}`).join(' ');const circles=points.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="3.4" fill="${Math.abs(p.z)>=3?'#F43F5E':'#38BDF8'}"/>`).join('');
+  document.getElementById('scopeCanvas').innerHTML=`<svg class="scope-svg" viewBox="0 0 640 232" role="img" aria-label="Fifteen minute KPI Z-score trend"><defs><pattern id="kpiGrid" width="36" height="28" patternUnits="userSpaceOnUse"><path d="M36 0H0V28" fill="none" stroke="#26384E" stroke-width=".65"/></pattern></defs><rect width="640" height="232" fill="#080E18"/><rect x="48" y="25" width="548" height="170" fill="url(#kpiGrid)"/><path d="M48 195H596M48 25V195" stroke="#657890"/><path d="M48 83H596" stroke="#F59E0B" stroke-dasharray="5 4"/><path d="M48 137H596" stroke="#10B981" stroke-dasharray="4 5" opacity=".55"/><text x="54" y="74" font-size="10" fill="#F5C36A">+3σ alarm threshold</text><text x="54" y="129" font-size="10" fill="#8DDDC0">0 baseline</text><path d="${path}" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linejoin="round"/>${circles}<text x="48" y="214" font-size="10" fill="#91A3BA">−15 min</text><text x="555" y="214" font-size="10" fill="#91A3BA">NOW</text><text x="50" y="16" font-size="10" fill="#A9B9CC">NORMALIZED KPI DEVIATION · Z-SCORE</text><text x="510" y="16" font-size="10" fill="#A78BFA">${values.length} source rows</text></svg>`;
+  document.getElementById('scopeCaptionLeft').textContent='15-minute normalized trend derived from the imported telemetry rows';document.getElementById('scopeCaptionRight').textContent=`MAX |Z| ${result.maxZ.toFixed(2)}`;
+}
+function activateTab(tab){currentTab=tab;document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.getElementById('scopeTab').classList.toggle('hidden',tab!=='scope');document.getElementById('rcaTab').classList.toggle('hidden',tab!=='rca');}
+function buildReport(){const r=currentResult;const root=r.root;const rule=root?(ROOT_RULES[r.rootCode]||null):null;const now=new Date().toLocaleString();const metrics=[['Microwave RSL',metric(r,['MW_RSL','MW_RSL_NE','MW_RSL_FE']),'dBm'],['Optical receive power',metric(r,['OPTICAL_RX_POWER']),'dBm'],['DC bus voltage',metric(r,['DC_BUS_VOLTAGE']),'V'],['OSNR',metric(r,['OSNR']),'dB']];const status=root?'ACTION REQUIRED':'HEALTHY';const rows=r.rows.filter(x=>x.status==='Pinned Root Cause'||x.status==='Suppressed Symptom'||x.status==='Correlated Evidence').slice(0,12);
+  document.getElementById('reportContent').innerHTML=`<h1>Network Incident · Root Cause Analysis</h1><div class="report-meta">Telecom Network KPI Analytics &amp; Automated RCA Copilot<br>Prepared by Mostafa Kamel Elsoudy · ${escapeHTML(now)}<br>Input: ${escapeHTML(PRESET_NAMES[currentPreset]||'Uploaded CSV')} · ${r.rows.length} telemetry records</div><p style="margin-top:12px"><span class="report-status">${status}</span> &nbsp; <strong>${escapeHTML(rule?.title|| (root?`${root.layer} anomaly · ${root.metric}`:'No active root cause'))}</strong></p><p>${escapeHTML(rule?.description||'All monitored KPIs are within configured baseline ranges. No root cause was pinned by the correlation engine.')}</p><h2>1. KPI Telemetry &amp; Statistical Evidence</h2><table><thead><tr><th>Metric</th><th>Measured value</th><th>Maximum |Z|</th></tr></thead><tbody>${metrics.map(([name,value,unit])=>`<tr><td>${name}</td><td>${value===null?'Not present':`${fmt(value,2)} ${unit}`}</td><td>${value===null?'—':r.rows.filter(x=>(name==='Microwave RSL'?['MW_RSL','MW_RSL_NE','MW_RSL_FE'].includes(x.metric):x.metric===({ 'Optical receive power':'OPTICAL_RX_POWER','DC bus voltage':'DC_BUS_VOLTAGE','OSNR':'OSNR'}[name]))).map(x=>Math.abs(x.z).toFixed(2)).join(', ')||'—'}</td></tr>`).join('')}<tr><td>Maximum absolute Z-score</td><td>${r.maxZ.toFixed(2)}</td><td>Threshold: 3.00</td></tr></tbody></table><h2>2. Root Cause Proof &amp; Alarm Correlation</h2><p><strong>Pinned event:</strong> ${escapeHTML(root?`${r.rootCode} at ${root.node} (${root.layer})`:'None')} ${root?`· Z-score ${root.z.toFixed(2)}`:''}</p><p><strong>Alarm compression:</strong> ${r.alarms} raw active alarm rows → ${r.rootCount} pinned root cause · ${r.suppressed} secondary symptoms suppressed. Each row is scored as (value − baseline mean) / baseline standard deviation; anomaly threshold is |Z| ≥ 3.0.</p><table><thead><tr><th>Node</th><th>Alarm / metric</th><th>Value</th><th>Z-score</th><th>Correlation result</th></tr></thead><tbody>${rows.length?rows.map(x=>`<tr><td>${escapeHTML(x.node)}</td><td>${escapeHTML(x.code)} · ${escapeHTML(x.metric)}</td><td>${fmt(x.value,3)}</td><td>${x.z.toFixed(2)}</td><td>${escapeHTML(x.status)}</td></tr>`).join(''):'<tr><td colspan="5">No anomalous rows detected.</td></tr>'}</tbody></table><h2>3. NOC / Field Action Plan</h2><ol>${(rule?.action||['Continue monitoring KPI baselines and alarm history.','Validate any new alarm against the physical layer before dispatch.','Keep the incident under observation until the next stable measurement window.']).map(a=>`<li>${escapeHTML(a)}</li>`).join('')}</ol><h2>4. Site PAT Acceptance Checklist</h2><div class="report-checks"><div>□ Fusion splice loss &lt; 0.1 dB</div><div>□ Microwave RSL within ±3 dB of baseline</div><div>□ XPIC XPD ≥ 28 dB</div><div>□ Waterproofing and ODU grounding verified</div><div>□ Bend radius and connector cleanliness checked</div><div>□ 24h ES / SES / UAS counters reviewed</div><div>□ OLP / ring protection test passed</div><div>□ Before / after readings and OTDR trace attached</div></div><h2>5. Operational Safety</h2><p>Outward (facility) loopback is blocked on Non-GNE nodes to protect the ECC / DCN management path. Apply loopbacks only under an approved maintenance window and restore the normal path after testing.</p><div class="report-footer">Generated locally by the Telecom Network KPI Analytics &amp; Automated RCA Copilot. Statistical and causal outputs are based only on the supplied CSV rows and the configured rule map.</div>`;
+}
+function selectStage(stage){selectedStage=stage;updateStageSelection();}
+function init(){
+  document.getElementById('presetSelect').addEventListener('change',e=>{if(e.target.value==='custom')return;currentPreset=e.target.value;runEngine(PRESETS[currentPreset],'preset');});
+  document.getElementById('uploadBtn').addEventListener('click',()=>document.getElementById('csvUpload').click());
+  document.getElementById('csvUpload').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const text=await file.text();currentPreset='custom';document.getElementById('presetSelect').value='custom';if(runEngine(text,'upload'))showToast(`Loaded ${file.name} · correlation complete`);}catch(err){showToast(`Could not read CSV: ${err.message}`);}e.target.value='';});
+  document.getElementById('editBtn').addEventListener('click',()=>{document.getElementById('rawEditor').value=rawCsv;setModal('editModal',true);});
+  document.getElementById('runEditedBtn').addEventListener('click',()=>{currentPreset='custom';document.getElementById('presetSelect').value='custom';runEngine(document.getElementById('rawEditor').value,'edited');});
+  document.getElementById('runBtn').addEventListener('click',()=>runEngine(rawCsv,'rerun'));
+  document.getElementById('reportBtn').addEventListener('click',()=>{buildReport();setModal('reportModal',true);});
+  document.getElementById('printReport').addEventListener('click',()=>window.print());
+  document.getElementById('engineBtn').addEventListener('click',()=>setModal('engineModal',true));
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>setModal(b.dataset.close,false)));
+  document.querySelectorAll('.modal-backdrop').forEach(back=>back.addEventListener('click',e=>{if(e.target===back)back.classList.remove('open');}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-backdrop.open').forEach(m=>m.classList.remove('open'));});
+  document.querySelectorAll('.network-svg .stage').forEach(g=>{g.addEventListener('click',()=>selectStage(Number(g.dataset.stage)));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectStage(Number(g.dataset.stage));}});});
+  document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
+  document.querySelectorAll('.scope-mode').forEach(b=>b.addEventListener('click',()=>{scopeMode=b.dataset.scope;renderScope(currentResult);}));
+  ['hideSecondary','tableFilter','tableSearch'].forEach(id=>document.getElementById(id).addEventListener(id==='tableSearch'?'input':'change',()=>renderTable(currentResult)));
+  document.querySelectorAll('.code-tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.code-tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.code-view').forEach(x=>x.classList.toggle('active',x.id===`code-${b.dataset.code}`));}));
+  document.getElementById('applyLoop').addEventListener('click',()=>{const target=document.getElementById('loopTarget').value;const direction=document.getElementById('loopDirection').value;const state=document.getElementById('loopState');if(target==='non-gne'&&direction==='outward'){loopApplied=false;state.textContent='BLOCKED · outward loopback would interrupt ECC / DCN management on a Non-GNE node.';state.classList.add('warning');showToast('Safety interlock: outward Non-GNE loopback blocked.');return;}loopApplied=true;state.classList.remove('warning');state.textContent=`ACTIVE · ${direction==='inward'?'terminal / internal backplane':'facility / line-side'} loop on ${target==='gne'?'GNE':'Non-GNE'} node · restore after test.`;showToast('Loopback test marked active.');});
+  document.getElementById('resetLoop').addEventListener('click',()=>{loopApplied=false;document.getElementById('loopDirection').value='inward';document.getElementById('loopTarget').value='gne';const state=document.getElementById('loopState');state.textContent='Reset · normal signal path restored';state.classList.remove('warning');});
+  runEngine(PRESETS.healthy,'initial');
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
